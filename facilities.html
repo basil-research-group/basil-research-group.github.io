@@ -4,356 +4,301 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Facilities - one .facility-card block per instrument
+  PAGE: Major facilities and the sample preparation bench
 
-  HOW TO ADD AN INSTRUMENT
-  ------------------------
-  1. Copy one whole <article class="facility-card"> ... </article> block.
-  2. Paste it inside <div class="facilities-grid">.
-  3. Change the photo, name, model and description.
-  4. Put the photo in assets/images/ first (roughly 1200px wide is plenty).
-
-  Blocks that are commented out below are ready-made templates. Remove the
-  comment markers around one to switch it on.
+  HOW TO EDIT THIS PAGE
+  ---------------------
+  * Everything a visitor reads lives between <main> and </main> below.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
+  * Publications are DATA, not markup: edit assets/js/publications.js.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Facilities | BASIL | IIT (ISM) Dhanbad</title>
+  <title>Facilities | BASIL, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="Laboratory facilities at BASIL: GC-MS (being established), rain gauge station, micromorphology, and sample preparation instruments.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/facilities.html">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="Laboratory instrumentation and field monitoring facilities of the Biogeochemical Geoarchaeology Research Group at IIT (ISM) Dhanbad.">
-  <meta name="keywords" content="BASIL, laboratory facilities, GC-MS, micromorphology, thin sections, grain size analysis, rain gauge, IIT ISM Dhanbad">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="Facilities | BASIL | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="Laboratory instrumentation and field monitoring facilities of BASIL at IIT (ISM) Dhanbad.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Facilities | BASIL">
+  <meta property="og:description" content="Laboratory facilities at BASIL: GC-MS (being established), rain gauge station, micromorphology, and sample preparation instruments.">
+  <meta property="og:url" content="https://basil-research-group.github.io/facilities.html">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="research.html" class="nav-link">Research &amp; Projects</a></li>
           <li><a href="team.html" class="nav-link">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
-          <li><a href="facilities.html" class="nav-link active">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="facilities.html" class="nav-link" aria-current="page">Facilities</a></li>
+          <li><a href="achievements.html" class="nav-link">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-    <section id="facilities" class="facilities-section">
+  <main id="main" tabindex="-1">
+    <header class="page-head">
       <div class="container">
-        <div class="section-header center" data-reveal="left">
-          <span class="section-kicker">Instrumentation</span>
-          <h2 class="section-title">Laboratory Facilities</h2>
-          <p class="section-desc">Analytical instrumentation and field monitoring infrastructure supporting biomarker and geoarchaeological research at BASIL.</p>
-        </div>
+        <p class="eyebrow">Instrumentation</p>
+        <h1 class="page-title">Laboratory Facilities</h1>
+        <p class="page-lead">Analytical instruments and field monitoring that support biomarker and geoarchaeological research at BASIL.</p>
+        <nav class="toc" aria-label="On this page"><span class="toc-label">On this page:</span><ul><li><a href="#major">Major facilities</a></li><li><a href="#bench">Sample preparation bench</a></li></ul></nav>
+      </div>
+    </header>
 
-        <div class="facilities-grid">
+    <!-- ==== MAJOR FACILITIES ===============================================
+         Large rows, picture and text alternating sides.
+         ================================================================== -->
+    <section class="section" id="major">
+      <div class="container">
+        <h2 class="visually-hidden">Major facilities</h2>
 
-          <!-- ---- INSTRUMENT: GC-MS ---------------------------------- -->
-          <article class="facility-card" data-reveal="left">
-            <!-- Diagram, not a photograph of the instrument. Replace with
-                 photos of the installed GC-MS when it is commissioned, and
-                 swap this block for a .facility-collage like the one below. -->
-            <figure class="facility-diagram">
-              <img src="assets/images/facility_gcms_schematic.jpg"
-                   alt="Schematic of a gas chromatography workflow: carrier gas and regulator, traps, autosampler and injector, GC oven with two columns and a modulator, detector, and data system"
-                   loading="lazy">
-              <figcaption>Schematic of the GC workflow &mdash; carrier gas, injection, separation, detection and data handling</figcaption>
-            </figure>
-            <div class="facility-body">
-              <h3>Gas Chromatography&ndash;Mass Spectrometry (GC-MS)</h3>
-              <p class="facility-status">Ongoing &mdash; Being Established</p>
-              <p>
-                The GC-MS facility is currently being established as an ongoing process,
-                with purchase and setup funded by the ANRF PMECRG research grant.
-                Once operational, it will support identification and quantification of leaf-wax
-                <i>n</i>-alkanes, polycyclic aromatic hydrocarbons (PAHs) and other
-                molecular biomarkers extracted from sediments and archaeological deposits.
-              </p>
-            </div>
-          </article>
+        <article class="facility-feature" id="gc-ms">
+          <!-- A diagram, not a photograph. Replace it with photos of the
+               installed instrument once it is commissioned. -->
+          <figure class="facility-media facility-media--diagram">
+            <img src="assets/images/facility_gcms_schematic.jpg" loading="lazy"
+                 alt="Schematic of a gas chromatography workflow: carrier gas and regulator, traps, autosampler and injector, GC oven with two columns and a modulator, detector, and data system">
+            <figcaption>How a GC works: carrier gas, injection, separation, detection and data handling.</figcaption>
+          </figure>
+          <div>
+            <span class="status status--soon">Being established</span>
+            <h3>Gas Chromatography&ndash;Mass Spectrometry (GC-MS)</h3>
+            <p>The GC-MS facility is being established, with purchase and setup funded by the ANRF PMECRG research grant. Once operational, it will support identification and quantification of leaf-wax <i>n</i>-alkanes, polycyclic aromatic hydrocarbons (PAHs) and other molecular biomarkers extracted from sediments and archaeological deposits.</p>
+          </div>
+        </article>
 
+        <article class="facility-feature" id="rain-gauge">
+          <figure class="facility-media">
+            <img src="assets/images/facility_rain_gauge.jpg" alt="Rain gauge installed on the department roof" loading="lazy">
+          </figure>
+          <div>
+            <span class="status status--live">Operational</span>
+            <h3>Rain gauge station</h3>
+            <p>Hosted on campus to monitor monsoon variability and collect precipitation records, providing a modern reference dataset against which palaeo-hydrological reconstructions can be calibrated.</p>
+          </div>
+        </article>
 
-          <!-- ---- INSTRUMENT: Rain gauge ----------------------------- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_rain_gauge.jpg"
-                   alt="Rain gauge installed on the department roof" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Rain Gauge Station</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Hosted on campus to monitor monsoon variability and collect
-                precipitation records, providing a modern reference
-                dataset against which palaeo-hydrological reconstructions can be
-                calibrated.
-              </p>
-            </div>
-          </article>
-
-
-          <!-- ---- INSTRUMENT: Micromorphology (collage of three) ------ -->
-          <article class="facility-card" data-reveal="left">
+        <article class="facility-feature" id="micromorphology">
+          <figure class="facility-media">
             <div class="facility-collage">
-              <img src="assets/images/facility_micromorph_polisher.jpg"
-                   alt="Struers Tegramin-25 grinding and polishing unit" loading="lazy">
-              <img src="assets/images/facility_micromorph_impregnation.jpg"
-                   alt="Vacuum pump and desiccator used for resin impregnation" loading="lazy">
-              <img src="assets/images/facility_micromorph_saw.jpg"
-                   alt="Precision cut-off saw for sectioning impregnated blocks" loading="lazy">
+              <img src="assets/images/facility_micromorph_polisher.jpg" alt="Struers Tegramin-25 grinding and polishing unit" loading="lazy">
+              <img src="assets/images/facility_micromorph_impregnation.jpg" alt="Vacuum pump and desiccator used for resin impregnation" loading="lazy">
+              <img src="assets/images/facility_micromorph_saw.jpg" alt="Precision cut-off saw for sectioning impregnated blocks" loading="lazy">
             </div>
-            <div class="facility-body">
-              <h3>Micromorphology Facility</h3>
-              <p class="facility-status">Dept. of Applied Geology</p>
-              <p>
-                Preparation of thin sections from undisturbed sediment and soil
-                blocks: vacuum impregnation with resin, sectioning on a precision
-                cut-off saw, then grinding and polishing to optical thickness.
-                The resulting slides support micromorphological description of
-                sedimentary fabric, microstructure and anthropogenic features.
-              </p>
-            </div>
-          </article>
+          </figure>
+          <div>
+            <span class="status">Department of Applied Geology</span>
+            <h3>Micromorphology facility</h3>
+            <p>Preparation of thin sections from undisturbed sediment and soil blocks: vacuum impregnation with resin, sectioning on a precision cut-off saw, then grinding and polishing to optical thickness. The slides support micromorphological description of sedimentary fabric, microstructure and anthropogenic features.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <!-- ---- INSTRUMENT: Sieve shaker --------------------------- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_sieve_shaker.jpg"
-                   alt="Retsch AS 200 control sieve shaker" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Sieve Shaker &ndash; Grain Size Analysis</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Dry and wet sieving of sediment samples for particle-size
-                distribution, used to characterise depositional environments
-                and to guide sub-sampling for biomarker and isotope work.
-              </p>
-            </div>
-          </article>
-
-
-          <!-- ---- INSTRUMENT: Rotary evaporator ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_rotary_evaporator.jpg" alt="IKA RV 3 eco rotary evaporator with HB eco heating bath, VACSTAR eco vacuum pump and a recirculating chiller" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Rotary Evaporator &ndash; IKA RV 3 eco</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Gentle, reduced-pressure concentration of solvent extracts, paired with an IKA HB eco heating bath, an IKA VACSTAR eco diaphragm pump and a recirculating chiller. Used to bring down total lipid extracts before fractionation and derivatisation.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Drying oven ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_drying_oven.jpg" alt="REMI RDHO 80 hot air drying oven" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Drying Oven &ndash; REMI RDHO 80</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Forced-convection drying of sediment and soil samples to constant weight, and baking of glassware and foil before organic work to remove residual contamination.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Centrifuge ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_centrifuge.jpg" alt="REMI R-8C Plus laboratory centrifuge" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Centrifuge &ndash; REMI R-8C Plus</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Separation of solvent extracts from sediment residue after ultrasonic extraction, and clarification of supernatants between wet-chemical steps.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Ultrasonic bath ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_ultrasonic_bath.jpg" alt="Labman LMUC series ultrasonic cleaner with heating, degas, soft and normal modes" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Ultrasonic Bath &ndash; Labman LMUC Series</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Ultrasonic solvent extraction of lipid biomarkers from sediments, with heating, degas and variable-intensity modes. Also used for cleaning glassware between extractions.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Analytical balance ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_analytical_balance.jpg" alt="Aczel CY 223C analytical balance, 220 g capacity, 1 mg readability" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Analytical Balance &ndash; Aczel CY 223C</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Draught-shielded weighing to 1&nbsp;mg, up to 220&nbsp;g: sample aliquots, internal standards and extract yields.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Vortex mixer ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_vortex_mixer.jpg" alt="Spinix vortex mixer with speed control and touch or constant operation" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Vortex Mixer &ndash; Spinix</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Rapid mixing of small-volume samples during extraction, solvent exchange and derivatisation, with touch and continuous modes.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Vacuum pump ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_vacuum_pump.jpg" alt="Rivotek diaphragm vacuum pump, 15 LPM" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Vacuum Pump &ndash; Rivotek</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Oil-free vacuum for filtration and solid-phase extraction manifolds, rated to 15&nbsp;LPM.
-              </p>
-            </div>
-          </article>
-
-          <!-- ---- INSTRUMENT: Ultrapure water system ---- -->
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/facility_water_purifier.jpg" alt="Sartorius Arium Mini ultrapure water purification system" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Ultrapure Water &ndash; Sartorius Arium&reg; Mini</h3>
-              <p class="facility-status">Operational</p>
-              <p>
-                Type&nbsp;1 ultrapure water for reagent preparation, glassware rinsing and the final cleaning steps ahead of trace organic analysis.
-              </p>
-            </div>
-          </article>
-
-          <!--
-            ---- TEMPLATE: copy this block for each new instrument ------
-            Remove the surrounding comment markers to switch it on.
-
-          <article class="facility-card" data-reveal="left">
-            <div class="facility-photo">
-              <img src="assets/images/YOUR-PHOTO.jpg" alt="Instrument name" loading="lazy">
-            </div>
-            <div class="facility-body">
-              <h3>Instrument name</h3>
-              <p class="facility-status">Operational</p>
-              <p>What the instrument is used for, and which analyses it supports.</p>
-            </div>
-          </article>
-          -->
-
+    <!-- ==== SAMPLE PREPARATION BENCH =======================================
+         One row per instrument. To add one, copy a whole <tr> ... </tr>
+         block. Click a column heading on the page to sort; the box above
+         the table filters it.
+         ================================================================== -->
+    <section class="section section--alt" id="bench">
+      <div class="container">
+        <div class="bench-head" style="margin-top:0">
+          <div>
+            <h2>Sample preparation bench</h2>
+            <p class="section-lead">Instruments for extraction, clean-up and weighing ahead of analysis. Click a photo to enlarge it.</p>
+          </div>
+          <label class="field">
+            <i class="fa-solid fa-filter" aria-hidden="true"></i>
+            <span class="visually-hidden">Filter instruments</span>
+            <input type="search" id="instrument-filter" placeholder="Filter, e.g. extraction">
+          </label>
         </div>
-
-        <p class="facility-footnote" data-reveal="left">
-          Researchers interested in collaborative access or sample analysis are
-          welcome to <a href="contact.html">get in touch</a>.
-        </p>
+        <div class="table-wrap">
+          <table class="data-table" id="instrument-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Photo</span></th>
+                <th scope="col" data-sort="1"><button class="sort-btn" type="button">Instrument <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+                <th scope="col">Used for</th>
+                <th scope="col" data-sort="3"><button class="sort-btn" type="button">Status <i class="fa-solid fa-sort" aria-hidden="true"></i></button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_sieve_shaker.jpg"><img src="assets/images/facility_sieve_shaker.jpg" alt="Retsch AS 200 control sieve shaker" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Sieve shaker</span><span class="instrument-model">Retsch AS 200 control</span></td>
+                <td data-label="Used for">Dry and wet sieving of sediment for particle-size distribution, used to characterise depositional environments and to guide sub-sampling for biomarker and isotope work.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_rotary_evaporator.jpg"><img src="assets/images/facility_rotary_evaporator.jpg" alt="IKA RV 3 eco rotary evaporator with HB eco heating bath, VACSTAR eco vacuum pump and a recirculating chiller" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Rotary evaporator</span><span class="instrument-model">IKA RV 3 eco, with HB eco bath, VACSTAR eco pump and chiller</span></td>
+                <td data-label="Used for">Gentle, reduced-pressure concentration of solvent extracts. Used to bring down total lipid extracts before fractionation and derivatisation.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_drying_oven.jpg"><img src="assets/images/facility_drying_oven.jpg" alt="REMI RDHO 80 hot air drying oven" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Drying oven</span><span class="instrument-model">REMI RDHO 80</span></td>
+                <td data-label="Used for">Forced-convection drying of sediment and soil samples to constant weight, and baking of glassware and foil before organic work to remove residual contamination.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_centrifuge.jpg"><img src="assets/images/facility_centrifuge.jpg" alt="REMI R-8C Plus laboratory centrifuge" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Centrifuge</span><span class="instrument-model">REMI R-8C Plus</span></td>
+                <td data-label="Used for">Separation of solvent extracts from sediment residue after ultrasonic extraction, and clarification of supernatants between wet-chemical steps.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_ultrasonic_bath.jpg"><img src="assets/images/facility_ultrasonic_bath.jpg" alt="Labman LMUC series ultrasonic cleaner" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Ultrasonic bath</span><span class="instrument-model">Labman LMUC series</span></td>
+                <td data-label="Used for">Ultrasonic solvent extraction of lipid biomarkers from sediments, with heating, degas and variable-intensity modes. Also used for cleaning glassware between extractions.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_analytical_balance.jpg"><img src="assets/images/facility_analytical_balance.jpg" alt="Aczel CY 223C analytical balance" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Analytical balance</span><span class="instrument-model">Aczel CY 223C</span></td>
+                <td data-label="Used for">Draught-shielded weighing to 1&nbsp;mg, up to 220&nbsp;g: sample aliquots, internal standards and extract yields.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_vortex_mixer.jpg"><img src="assets/images/facility_vortex_mixer.jpg" alt="Spinix vortex mixer" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Vortex mixer</span><span class="instrument-model">Spinix</span></td>
+                <td data-label="Used for">Rapid mixing of small-volume samples during extraction, solvent exchange and derivatisation, with touch and continuous modes.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_vacuum_pump.jpg"><img src="assets/images/facility_vacuum_pump.jpg" alt="Rivotek diaphragm vacuum pump" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Vacuum pump</span><span class="instrument-model">Rivotek, 15&nbsp;LPM</span></td>
+                <td data-label="Used for">Oil-free vacuum for filtration and solid-phase extraction manifolds.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+              <tr>
+                <td><button class="thumb-btn" type="button" data-lightbox="assets/images/facility_water_purifier.jpg"><img src="assets/images/facility_water_purifier.jpg" alt="Sartorius Arium Mini ultrapure water system" loading="lazy"></button></td>
+                <td data-label="Instrument"><span class="instrument-name">Ultrapure water system</span><span class="instrument-model">Sartorius Arium&reg; Mini</span></td>
+                <td data-label="Used for">Type&nbsp;1 ultrapure water for reagent preparation, glassware rinsing and the final cleaning steps ahead of trace organic analysis.</td>
+                <td data-label="Status"><span class="status status--live">Operational</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="instrument-empty" hidden><strong>No instruments match</strong>Try a different word.</p>
+        <p class="facility-note">Researchers interested in collaborative access or sample analysis are welcome to <a href="contact.html">get in touch</a>.</p>
       </div>
     </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

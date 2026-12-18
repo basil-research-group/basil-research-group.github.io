@@ -4,350 +4,330 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Research - themes, then funded projects
+  PAGE: Research highlights, research themes and funded projects
 
   HOW TO EDIT THIS PAGE
   ---------------------
   * Everything a visitor reads lives between <main> and </main> below.
-  * The header/nav and footer are repeated on every page. If you change them,
-    change them in ALL .html files (see README.md -> "Editing the navigation").
-  * Styling lives in assets/css/style.css - colours are set once at the top.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
   * Publications are DATA, not markup: edit assets/js/publications.js.
-  * See README.md in the project root for step-by-step instructions.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research &amp; Projects | BASIL | IIT (ISM) Dhanbad</title>
+  <title>Research &amp; Projects | BASIL, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="Research at BASIL: selected papers, research themes, and funded projects on past climate, fire and human-environment interaction.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/research.html">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="Research themes at BASIL: past fire regimes, Quaternary climate and vegetation, and human-environment dynamics.">
-  <meta name="keywords" content="BASIL, Biogeochemical Geoarchaeology Research Group, Deepak Kumar Jha, geoarchaeology, leaf wax biomarkers, n-alkanes, stable isotopes, Quaternary climate, IIT ISM Dhanbad, fire ecology, Belan Valley">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="Research &amp; Projects | BASIL | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="Research themes at BASIL: past fire regimes, Quaternary climate and vegetation, and human-environment dynamics.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Research &amp; Projects | BASIL">
+  <meta property="og:description" content="Research at BASIL: selected papers, research themes, and funded projects on past climate, fire and human-environment interaction.">
+  <meta property="og:url" content="https://basil-research-group.github.io/research.html">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="research.html" class="nav-link active">Research &amp; Projects</a></li>
+          <li><a href="research.html" class="nav-link" aria-current="page">Research &amp; Projects</a></li>
           <li><a href="team.html" class="nav-link">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
           <li><a href="facilities.html" class="nav-link">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="achievements.html" class="nav-link">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-<section class="blog-section" id="blog">
-    <div class="container">
-      <div class="section-header" data-reveal="left">
-        <div>
-          <span class="section-kicker">Selected Papers</span>
-          <h2 class="section-title">Research Highlights</h2>
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow">Research</p>
+        <h1 class="page-title">Research &amp; Projects</h1>
+        <p class="page-lead">How past climate, vegetation and fire shaped human societies, read from molecules preserved in sediments and archaeological deposits.</p>
+        <nav class="toc" aria-label="On this page"><span class="toc-label">On this page:</span><ul><li><a href="#highlights">Highlights</a></li><li><a href="#themes">Themes</a></li><li><a href="#projects">Projects</a></li></ul></nav>
+      </div>
+    </header>
+
+    <!-- ==== RESEARCH HIGHLIGHTS ============================================
+         The first highlight is shown large. Images are figures from the
+         papers themselves.
+         ================================================================== -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <h2>Research highlights</h2>
+          <p class="section-lead">Selected papers, each linking to the published article.</p>
+        </div>
+        <div class="highlight-grid">
+          <a class="highlight" href="https://doi.org/10.1016/j.palaeo.2020.110151" target="_blank" rel="noopener">
+            <div class="highlight-img"><img src="assets/images/article_fire.jpg" alt="Scanning electron micrographs of charcoal fragments showing fibres and vessels" loading="lazy"></div>
+            <div class="highlight-body">
+              <span class="highlight-tag">Fire ecology</span>
+              <h3>First evidence of controlled fire use in Middle Palaeolithic India</h3>
+              <p>Combining macro-charcoal counts and polycyclic aromatic hydrocarbon (PAH) diagnostic ratios from Belan Valley archaeological strata to establish early human fire management.</p>
+              <span class="highlight-journal">Palaeogeography, Palaeoclimatology, Palaeoecology <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          <a class="highlight" href="https://doi.org/10.1016/j.quascirev.2019.106121" target="_blank" rel="noopener">
+            <div class="highlight-img"><img src="assets/images/article_quaternary.jpg" alt="Six field photographs of sediment sections in the Belan Valley with stratigraphic units marked" loading="lazy"></div>
+            <div class="highlight-body">
+              <span class="highlight-tag">Past climate</span>
+              <h3>Multi-proxy record of Quaternary climate and vegetation shifts</h3>
+              <p>Reconstructing C<sub>3</sub> forest versus C<sub>4</sub> tropical grass transitions in north-central India using compound-specific stable carbon isotope analysis of plant-wax <i>n</i>-alkanes.</p>
+              <span class="highlight-journal">Quaternary Science Reviews <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </div>
+          </a>
+          <a class="highlight" href="https://doi.org/10.1016/J.MARCHEM.2017.08.002" target="_blank" rel="noopener">
+            <div class="highlight-img"><img src="assets/images/article_ashtamudi.jpg" alt="Maps of Ashtamudi Estuary showing sampling stations and water depth" loading="lazy"></div>
+            <div class="highlight-body">
+              <span class="highlight-tag">Monsoon proxy</span>
+              <h3>Molecular and carbon isotope characterisation of Ashtamudi Estuary</h3>
+              <p>Evaluating organic matter sources, terrestrial leaf-wax chain lengths, and hydrological changes during the Middle to Late Holocene in southwest India.</p>
+              <span class="highlight-journal">Marine Chemistry <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </div>
+          </a>
         </div>
       </div>
+    </section>
 
-      <div class="blog-grid">
-        <a class="blog-card" data-reveal="left" href="https://doi.org/10.1016/j.palaeo.2020.110151" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="assets/images/article_fire.jpg" alt="Controlled Use of Fire" class="blog-img">
-          </div>
-          <div class="blog-content">
-            <span class="blog-tag">Fire Ecology</span>
-            <h3>First Evidence of Controlled Fire Usage in Middle Palaeolithic India</h3>
-            <p>Combining macro-charcoal counts and polycyclic aromatic hydrocarbon (PAH) diagnostic ratios from Belan Valley archaeological strata to establish early human fire management.</p>
-            <div class="blog-meta">
-              <span><i class="fa-regular fa-newspaper"></i> Palaeogeography, Palaeoclimatology, Palaeoecology</span>
-            </div>
-            <span class="blog-readmore">Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-          </div>
-        </a>
-
-        <a class="blog-card" data-reveal="left" href="https://doi.org/10.1016/j.quascirev.2019.106121" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="assets/images/article_quaternary.jpg" alt="Quaternary Climate" class="blog-img">
-          </div>
-          <div class="blog-content">
-            <span class="blog-tag">Past Climate</span>
-            <h3>Multi-Proxy Record of Quaternary Climate &amp; Vegetation Shifts</h3>
-            <p>Reconstructing C<sub>3</sub> forest vs. C<sub>4</sub> tropical grass transitions in North-Central India using compound-specific stable carbon isotope analysis of plant wax <i>n</i>-alkanes.</p>
-            <div class="blog-meta">
-              <span><i class="fa-regular fa-newspaper"></i> Quaternary Science Reviews</span>
-            </div>
-            <span class="blog-readmore">Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-          </div>
-        </a>
-
-        <a class="blog-card" data-reveal="left" href="https://doi.org/10.1016/J.MARCHEM.2017.08.002" target="_blank" rel="noopener">
-          <div class="blog-img-wrap">
-            <img src="assets/images/article_ashtamudi.jpg" alt="Ashtamudi Estuary" class="blog-img">
-          </div>
-          <div class="blog-content">
-            <span class="blog-tag">Monsoon Proxy</span>
-            <h3>Molecular &amp; Carbon Isotope Characterization of Ashtamudi Estuary</h3>
-            <p>Evaluating organic matter sources, terrestrial leaf-wax chain lengths, and hydrological changes during the Middle-to-Late Holocene in Southwest India.</p>
-            <div class="blog-meta">
-              <span><i class="fa-regular fa-newspaper"></i> Marine Chemistry</span>
-            </div>
-            <span class="blog-readmore">Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-<section id="about" class="about-section">
-    <div class="container">
-      <div class="section-header center" data-reveal="left">
-        <span class="section-kicker">Core Specializations</span>
-        <h2 class="section-title">Research Themes</h2>
-          <p class="section-desc">Exploring human&ndash;environment interactions through time.</p>
-      </div>
-
-      <div class="themes-grid">
-        <a class="theme-card" data-reveal="left" href="publications.html?q=vegetation">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_vegetation_changes.jpg" alt="Vegetation Changes" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Vegetation Changes</h3>
+    <!-- ==== RESEARCH THEMES ===============================================
+         Each theme opens the Publications page already searched for a
+         keyword (the ?q= part of the link). Change the word to change
+         which papers it finds.
+         ================================================================== -->
+    <section class="section section--alt" id="themes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Research themes</h2>
+          <p class="section-lead">Human&ndash;environment interactions through time.</p>
+        </div>
+        <div class="theme-list">
+          <a class="theme-item" href="publications.html?q=vegetation">
+            <h3>Vegetation changes</h3>
             <p>Analysing ancient plant life reveals shifts in climate and ecosystems over millennia.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="theme-card" data-reveal="left" href="publications.html?q=climate">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_past_monsoon.jpg" alt="Past Monsoon - Environment" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Past Monsoon &amp; Environment</h3>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="theme-item" href="publications.html?q=climate">
+            <h3>Past monsoon and environment</h3>
             <p>Using lipid biomarkers and stable isotopes to understand monsoon and environmental changes through time.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="theme-card" data-reveal="left" href="publications.html?q=fire">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_fire_regimes.jpg" alt="Fire Regimes" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Fire Regimes</h3>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="theme-item" href="publications.html?q=fire">
+            <h3>Fire regimes</h3>
             <p>Examining fire use informs about ancient management practices and landscape transformation.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="theme-card" data-reveal="left" href="publications.html?q=isotope">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_dietary_reconstruction.jpg" alt="Dietary Reconstruction" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Dietary Reconstruction</h3>
-            <p>Analysing ancient diets sheds light on human-environment interactions and nutritional practices.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="theme-card" data-reveal="left" href="publications.html?q=human">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_human_migration.jpg" alt="Human Migration" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Human Migration</h3>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="theme-item" href="publications.html?q=isotope">
+            <h3>Dietary reconstruction</h3>
+            <p>Analysing ancient diets sheds light on human&ndash;environment interactions and nutritional practices.</p>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="theme-item" href="publications.html?q=human">
+            <h3>Human migration</h3>
             <p>Studying human patterns provides insights into adaptation and resource use in changing landscapes.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a class="theme-card" data-reveal="left" href="publications.html?q=soil">
-          <div class="theme-img-wrap">
-            <img src="assets/images/theme_soil_microbial.jpg" alt="Soil-Microbial Interactions" loading="lazy">
-          </div>
-          <div class="theme-content">
-            <h3>Soil&ndash;Microbial Interactions</h3>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="theme-item" href="publications.html?q=soil">
+            <h3>Soil&ndash;microbial interactions</h3>
             <p>Understanding soil ecosystems is crucial for deciphering climate impacts on ancient environments.</p>
-            <span class="card-readmore">See related publications <i class="fa-solid fa-arrow-right"></i></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-    <section class="projects-section" id="projects">
-    <div class="container">
-      <div class="section-header" data-reveal="left">
-        <div>
-          <span class="section-kicker">Grants &amp; Investigations</span>
-          <h2 class="section-title">Research Projects</h2>
+            <span class="text-link">Related publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
         </div>
       </div>
+    </section>
 
-      <div class="projects-grid">
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2026 - 2029</span>
-            <h3>GeoRoots</h3>
-          </div>
-          <p class="project-name">Tracing the Roots of Urban Society: A multi-proxy geoarchaeological investigation of Chalcolithic sites in India (GeoRoots)</p>
-          <p class="project-detail">Principal Investigator. Multi-proxy geoarchaeological study of Chalcolithic sites, tracing the environmental and social roots of early urban society in India.</p>
-          <p class="project-funder">Anusandhan National Research Foundation (ANRF)</p>
+    <!-- ==== PROJECTS =======================================================
+         To add a project, copy a whole <article class="project"> block.
+         Move it from Current to Completed when it ends.
+         ================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Research projects</h2>
+          <p class="section-lead">Funded grants and investigations, current and completed.</p>
         </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2026 - 2029</span>
-            <h3>GEORAJMAHAL</h3>
-          </div>
-          <p class="project-name">Geodiversity assessment of the Rajmahal Hills, northeastern Jharkhand (GEORAJMAHAL)</p>
-          <p class="project-detail">Principal Investigator. Evaluating the geodiversity of the Rajmahal Hills and its potential as a UNESCO Global Geopark for geoconservation-led sustainable development.</p>
-          <p class="project-funder">Jharkhand Council on Science, Technology and Innovation (JCSTI)</p>
+        <div class="project-group">
+          <h3 class="project-group-title">Current</h3>
+          <article class="project">
+            <p class="project-years">2026&ndash;2029<span class="project-role">Principal Investigator</span></p>
+            <div>
+              <h3>GeoRoots</h3>
+              <p class="project-name">Tracing the Roots of Urban Society: a multi-proxy geoarchaeological investigation of Chalcolithic sites in India</p>
+              <p class="project-detail">Multi-proxy geoarchaeological study of Chalcolithic sites, tracing the environmental and social roots of early urban society in India.</p>
+            </div>
+            <div class="project-funder">Anusandhan National Research Foundation (ANRF)</div>
+          </article>
+          <article class="project">
+            <p class="project-years">2026&ndash;2029<span class="project-role">Principal Investigator</span></p>
+            <div>
+              <h3>GEORAJMAHAL</h3>
+              <p class="project-name">Geodiversity assessment of the Rajmahal Hills, northeastern Jharkhand</p>
+              <p class="project-detail">Evaluating the geodiversity of the Rajmahal Hills and its potential as a UNESCO Global Geopark for geoconservation-led sustainable development.</p>
+            </div>
+            <div class="project-funder">Jharkhand Council on Science, Technology and Innovation (JCSTI)</div>
+          </article>
+          <article class="project">
+            <p class="project-years">2025&ndash;2027<span class="project-role">Co-Principal Investigator</span></p>
+            <div>
+              <h3>Blade and Bladelet Industry</h3>
+              <p class="project-name">Technological Transition or Independent Evolution? Investigating the Blade and Bladelet Industry in South Bihar, India</p>
+              <p class="project-detail">Testing whether the blade and bladelet industry of South Bihar reflects technological transition or independent evolution.</p>
+            </div>
+            <div class="project-funder">Wenner-Gren Foundation</div>
+          </article>
+          <article class="project">
+            <p class="project-years">2025&ndash;2027</p>
+            <div>
+              <h3>TRACE</h3>
+              <p class="project-name">Tracing Anthropogenic Changes and Environmental Evolution in Central Asia</p>
+              <p class="project-detail">Multi-proxy molecular and sedimentological investigation of environmental evolution and human impact across Central and South Asia.</p>
+            </div>
+            <div class="project-funder"><img src="assets/images/mpi_logo.png" alt="Max Planck Institute of Geoanthropology" loading="lazy"></div>
+          </article>
         </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2025 - 2027</span>
-            <h3>Blade &amp; Bladelet Industry</h3>
-          </div>
-          <p class="project-name">Technological Transition or Independent Evolution? Investigating the Blade and Bladelet Industry in South Bihar, India</p>
-          <p class="project-detail">Co-Principal Investigator. Testing whether the blade and bladelet industry of South Bihar reflects technological transition or independent evolution.</p>
-          <p class="project-funder">Wenner-Gren Foundation</p>
-        </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2025 - 2027</span>
-            <h3>TRACE Project</h3>
-          </div>
-          <p class="project-name">Tracing Anthropogenic Changes and Environmental Evolution in Central Asia (TRACE)</p>
-          <p class="project-detail">Multi-proxy molecular and sedimentological investigation of environmental evolution and human impact across Central &amp; South Asia.</p>
-          <div class="project-logo">
-            <img src="assets/images/mpi_logo.png" alt="Max Planck Institute of Geoanthropology" loading="lazy">
-          </div>
-        </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2021 - 2024</span>
-            <h3>Palaeolithic Transitions</h3>
-          </div>
-          <p class="project-name">Reconstruction of Climate, Vegetation and Fire Across Palaeolithic Transitions</p>
-          <p class="project-detail">Reconstructing climate variability, vegetation changes, and fire usage across Palaeolithic-to-Neolithic cultural phases in the Indian Subcontinent.</p>
-          <div class="project-logo">
-            <img src="assets/images/mpi_logo.png" alt="Max Planck Institute of Geoanthropology" loading="lazy">
-          </div>
-        </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2016 - 2021</span>
-            <h3>PhD Research Project</h3>
-          </div>
-          <p class="project-name">Role of Climate in Human Evolution in India</p>
-          <p class="project-detail">Doctoral project completed at IISER Kolkata investigating Quaternary archaeological sediments of Belan Valley, north-central India.</p>
-          <div class="project-logo">
-            <img class="logo-emblem" src="assets/images/iiser_kolkata_logo.png" alt="IISER Kolkata" loading="lazy">
-          </div>
-        </div>
-
-        <div class="project-card" data-reveal="left">
-          <div class="project-top">
-            <span class="project-badge">2018 - 2019</span>
-            <h3>SMDLU Project</h3>
-          </div>
-          <p class="project-name">Soil Microbial Diversity Across Land-Use Patterns in India</p>
-          <p class="project-detail">A PLFA biomarker approach to analysing soil microbial diversity across agricultural and land-use gradients in India.</p>
-          <div class="project-logo">
-            <img class="logo-emblem" src="assets/images/iiser_kolkata_logo.png" alt="IISER Kolkata" loading="lazy">
-          </div>
+        <div class="project-group">
+          <h3 class="project-group-title">Completed</h3>
+          <article class="project">
+            <p class="project-years">2021&ndash;2024</p>
+            <div>
+              <h3>Palaeolithic Transitions</h3>
+              <p class="project-name">Reconstruction of Climate, Vegetation and Fire Across Palaeolithic Transitions</p>
+              <p class="project-detail">Reconstructing climate variability, vegetation changes, and fire usage across Palaeolithic-to-Neolithic cultural phases in the Indian subcontinent.</p>
+            </div>
+            <div class="project-funder"><img src="assets/images/mpi_logo.png" alt="Max Planck Institute of Geoanthropology" loading="lazy"></div>
+          </article>
+          <article class="project">
+            <p class="project-years">2018&ndash;2019</p>
+            <div>
+              <h3>SMDLU</h3>
+              <p class="project-name">Soil Microbial Diversity Across Land-Use Patterns in India</p>
+              <p class="project-detail">A PLFA biomarker approach to analysing soil microbial diversity across agricultural and land-use gradients in India.</p>
+            </div>
+            <div class="project-funder"><img class="logo-emblem" src="assets/images/iiser_kolkata_logo.png" alt="IISER Kolkata" loading="lazy"></div>
+          </article>
+          <article class="project">
+            <p class="project-years">2016&ndash;2021<span class="project-role">Doctoral research</span></p>
+            <div>
+              <h3>Role of Climate in Human Evolution in India</h3>
+              <p class="project-name">PhD project, IISER Kolkata</p>
+              <p class="project-detail">Investigating Quaternary archaeological sediments of the Belan Valley, north-central India.</p>
+            </div>
+            <div class="project-funder"><img class="logo-emblem" src="assets/images/iiser_kolkata_logo.png" alt="IISER Kolkata" loading="lazy"></div>
+          </article>
         </div>
       </div>
-
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

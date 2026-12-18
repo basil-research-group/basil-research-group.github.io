@@ -25,6 +25,16 @@
 
 const PUBLICATIONS = [
   {
+    id: 58,
+    type: "journal",
+    year: 2026,
+    authors: ["Furquim, L.P.", "Brandão, K.", "Jha, D.K.", "Cangussu, D.", "Watling, J.", "Weber, S.", "Villagran, X.", "Strauss, A.", "Augusto da Silva, C.", "Schwab, V.F.", "Gleixner, G.", "Fernandes, R.", "Mendes dos Santos, G.", "Neves, E.", "Roberts, P."],
+    title: "Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon",
+    journal: "Science",
+    details: "394(6829), 1220-1225",
+    doi: "10.1126/science.aee9865"
+  },
+  {
     id: 1,
     type: "journal",
     year: 2026,

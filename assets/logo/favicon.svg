@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- BASIL favicon: the leaf mark in white on brick red -->
+  <rect width="64" height="64" rx="12" fill="#96341F"/>
+  <path d="M32 7C42 18 50 29 50 38a18 18 0 0 1-36 0C14 29 22 18 32 7Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 14v40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M32 30 39.5 34.3v8.6L32 47.2l-7.5-4.3v-8.6Z" fill="#96341F" stroke="#FFFFFF" stroke-width="3.4" stroke-linejoin="round"/>
+</svg>

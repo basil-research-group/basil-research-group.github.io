@@ -4,285 +4,247 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Home - hero introduction, partner logos, news & achievements
+  PAGE: Home: news ticker, introduction, the questions we ask, latest papers
 
   HOW TO EDIT THIS PAGE
   ---------------------
   * Everything a visitor reads lives between <main> and </main> below.
-  * The header/nav and footer are repeated on every page. If you change them,
-    change them in ALL .html files (see README.md -> "Editing the navigation").
-  * Styling lives in assets/css/style.css - colours are set once at the top.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
   * Publications are DATA, not markup: edit assets/js/publications.js.
-  * See README.md in the project root for step-by-step instructions.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BASIL | Biogeochemical Geoarchaeology Research Group | IIT (ISM) Dhanbad</title>
+  <title>BASIL | Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="BASIL reads molecular signatures preserved in sediments and archaeological deposits to reconstruct past climate, vegetation, fire and human history in South Asia.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="BASIL, the Biogeochemical Geoarchaeology Research Group in the Department of Applied Geology at IIT (ISM) Dhanbad. Research on Quaternary climate, leaf-wax biomarkers and geoarchaeology.">
-  <meta name="keywords" content="BASIL, Biogeochemical Geoarchaeology Research Group, Deepak Kumar Jha, geoarchaeology, leaf wax biomarkers, n-alkanes, Quaternary climate, IIT ISM Dhanbad, fire ecology, Belan Valley">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="BASIL | Biogeochemical Geoarchaeology Research Group | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="BASIL, the Biogeochemical Geoarchaeology Research Group in the Department of Applied Geology at IIT (ISM) Dhanbad. Research on Quaternary climate, leaf-wax biomarkers and geoarchaeology.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Home | BASIL">
+  <meta property="og:description" content="BASIL reads molecular signatures preserved in sediments and archaeological deposits to reconstruct past climate, vegetation, fire and human history in South Asia.">
+  <meta property="og:url" content="https://basil-research-group.github.io/">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="index.html" class="nav-link active">Home</a></li>
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
           <li><a href="research.html" class="nav-link">Research &amp; Projects</a></li>
           <li><a href="team.html" class="nav-link">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
           <li><a href="facilities.html" class="nav-link">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="achievements.html" class="nav-link">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-<section class="news-section" id="news">
-    <div class="container">
-      <div class="section-header" data-reveal="left">
+  <main id="main" tabindex="-1">
+    <!-- ==== NEWS TICKER =================================================
+         One line that scrolls. Each item links to the full story on the
+         News & Achievements page. To add one, copy a whole <li> line.
+         Keep items short: a bold label, then a few words.
+         ============================================================== -->
+    <section class="ticker" id="ticker" aria-label="Latest news">
+      <div class="container ticker-inner">
+        <span class="ticker-label">Latest</span>
+        <div class="ticker-viewport">
+          <ul class="ticker-track" id="ticker-track">
+            <li><a href="achievements.html#news-science"><b>Dec 2026</b> &middot; Paper in <i>Science</i>: 750-year-old Indigenous bread technology in the Amazon</a></li>
+            <li><a href="achievements.html#news-phd"><b>PhD positions open</b> &middot; Funded by IIT (ISM); JRF holders welcome</a></li>
+            <li><a href="achievements.html#news-course"><b>Nov 2025</b> &middot; First IIT in India to offer Geoarchaeology</a></li>
+            <li><a href="achievements.html#news-grant"><b>Funding</b> &middot; ANRF PMECRG grant received; GC-MS being set up</a></li>
+            <li><a href="achievements.html#news-editor"><b>Editorial</b> &middot; Associate Editor of <i>Geoarchaeology</i></a></li>
+            <li><a href="achievements.html#news-rain-gauge"><b>Facility</b> &middot; Rain gauge station installed on campus</a></li>
+          </ul>
+        </div>
+        <button class="icon-btn ticker-toggle" id="ticker-toggle" type="button" aria-label="Pause news ticker" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+      </div>
+    </section>
+
+    <!-- ==== INTRODUCTION =================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
         <div>
-          <span class="section-kicker">Group Updates</span>
-          <h2 class="section-title">News &amp; Achievements</h2>
+          <p class="hero-dept">Department of Applied Geology, IIT (ISM) Dhanbad</p>
+          <h1 class="hero-title">Biogeochemical Geoarchaeology Research Group</h1>
+          <p class="hero-lead">Established in 2026, BASIL is a young and growing research group in the Department of Applied Geology at IIT (ISM) Dhanbad. We work at the intersection of Organic Geochemistry, Quaternary Science, and Geoarchaeology. Our goal is to read molecular signatures preserved in sediments and archaeological deposits to reconstruct deep environmental and human histories, with a primary focus on South Asia and connections to global patterns.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="publications.html" id="hero-pubs">Browse our publications</a>
+            <a class="text-link" href="contact.html#faq">Join or work with us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </div>
-        <a href="mailto:deepak.geo@outlook.com?subject=PhD Application Inquiry" class="header-btn">
-          Inquire for PhD <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <figure class="hero-figure">
+          <img src="assets/images/team_group_photo_hero.jpg" width="1130" height="720" fetchpriority="high"
+               alt="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+        </figure>
       </div>
+    </section>
 
-      <!-- ==== NEWS TICKER ==============================================
-           Scrolls continuously and pauses when you hover or tab into it.
-           To add an update, copy one whole .news-item-card block below.
-           The scrolling copy is generated automatically - only add cards
-           here, never duplicate them by hand.
-           ============================================================== -->
-      <div class="news-marquee" id="news-marquee" data-reveal="fade">
-        <div class="news-track" id="news-track">
-
-          <div class="news-item-card">
-            <span class="news-date">Funding Award</span>
-            <h4>ANRF PMECRG Research Grant Received</h4>
-            <p>The group received funding to establish laboratory infrastructure, with the setup of a GC-MS currently underway as an ongoing process.</p>
-          </div>
-
-          <div class="news-item-card">
-            <span class="news-date">Editorial Role</span>
-            <h4>Associate Editor of <em>Geoarchaeology</em></h4>
-            <p>Joined the editorial board of <em>Geoarchaeology</em> as Associate Editor, and the editorial board of <em>Discover Geoscience</em>.</p>
-          </div>
-
-          <div class="news-item-card">
-            <span class="news-date">Team Update</span>
-            <h4>New Members Joined the Group</h4>
-            <p>Vimochani Tripathi (PhD candidate) &amp; Kumar Twarit (Intern, IISER Mohali) joined our research group.</p>
-          </div>
-
-          <div class="news-item-card">
-            <span class="news-date">Facility</span>
-            <h4>Rain Gauge Station Installed</h4>
-            <p>Now hosting a rain gauge station on campus to monitor monsoon variability and rainfall chemistry.</p>
-          </div>
-
+    <!-- ==== THE QUESTIONS WE ASK ===========================================
+         The group's own framing of its work. To add a question, copy one
+         whole <article class="question"> block.
+         ================================================================== -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About the group</p>
+          <h2>The questions we ask</h2>
+          <p class="section-lead">Understanding how past climates shifted, vegetation transformed, and human communities adapted offers critical lessons for navigating today&rsquo;s environmental challenges. Our research addresses three broad questions.</p>
+        </div>
+        <div class="question-list">
+          <article class="question">
+            <h3>How did climate and ecosystems change over the Quaternary?</h3>
+            <p>We use leaf-wax <i>n</i>-alkanes, macro-charcoal, and compound-specific isotope analysis (&delta;<sup>13</sup>C, &delta;<sup>2</sup>H) to track monsoon variability and vegetation dynamics.</p>
+          </article>
+          <article class="question">
+            <h3>How did humans interact with and modify these environments?</h3>
+            <p>We investigate prehistoric fire use, dietary practices, and migration patterns in archaeological contexts.</p>
+          </article>
+          <article class="question">
+            <h3>What can deep-time perspectives tell us about environmental resilience?</h3>
+            <p>We draw on long-term human&ndash;environment records to inform questions of sustainability and adaptation.</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Featured call-out. Edit the text below to change it. -->
-      <div class="featured-news-box" data-reveal="left">
-        <span class="box-tag">PhD Admissions</span>
-        <h3>Open PhD Positions Available</h3>
-        <p>
-          We have a few open PhD positions in the group, funded by IIT (ISM) Dhanbad. We also welcome applicants who hold their own JRF fellowship. If your research ideas match Quaternary climate, biomarkers, or geoarchaeology, please get in touch via email.
-        </p>
-        <div class="box-footer">
-          <span class="contact-email"><i class="fa-solid fa-envelope"></i> deepak.geo@outlook.com</span>
-        </div>
-      </div>
-    </div>
-  </section>
-<section class="hero-section" id="home">
-    <div class="container hero-single">
-      <div class="hero-content">
-        <div class="badge-group">
-          <span class="badge-tag">Quaternary Climate</span>
-          <span class="badge-tag">Leaf-wax Biomarkers</span>
-          <span class="badge-tag">Fire Ecology</span>
-          <span class="badge-tag">Human Evolution</span>
-        </div>
-
-        <h1 class="hero-title">Biogeochemical Geoarchaeology Research Group</h1>
-
-        <p class="hero-subtitle">
-          Department of Applied Geology, Indian Institute of Technology (ISM) Dhanbad
-        </p>
-
-        <p class="hero-bio">
-          Established in 2026, BASIL is a young and growing research group in the Department of Applied Geology at IIT (ISM) Dhanbad. We work at the intersection of Organic Geochemistry, Quaternary Science, and Geoarchaeology. Our goal is to read molecular signatures preserved in sediments and archaeological deposits to reconstruct deep environmental and human histories, with a primary focus on South Asia and connections to global patterns.
-        </p>
-
-        <div class="hero-cta">
-          <a href="publications.html" class="btn-primary">
-            <i class="fa-solid fa-book-open"></i> Publications
-          </a>
-          <a href="team.html" class="btn-secondary">
-            <i class="fa-solid fa-users"></i> Meet the Team
-          </a>
-          <a href="contact.html" class="btn-secondary">
-            <i class="fa-solid fa-paper-plane"></i> Join Us
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-<!-- ==== ABOUT THE GROUP ============================================
-       The three questions below are the group's own framing of its work.
-       To add a fourth, copy one whole <article class="question-card">
-       block and change its heading and paragraph.
-       ================================================================ -->
-  <section class="group-about" id="about">
-    <div class="container">
-      <div class="section-header" data-reveal="left">
+    <!-- ==== LATEST PAPERS + COLLABORATION ==================================
+         The paper list fills itself from assets/js/publications.js.
+         ================================================================== -->
+    <section class="section" id="recent">
+      <div class="container split">
         <div>
-          <span class="section-kicker">About the Group</span>
-          <h2 class="section-title">The Questions We Ask</h2>
+          <div class="section-head">
+            <p class="eyebrow">Recent work</p>
+            <h2>Latest papers</h2>
+          </div>
+          <ol class="paper-list" id="recent-papers">
+            <li><span class="paper-year"></span><div><a class="paper-title" href="publications.html">See the full list of publications</a></div></li>
+          </ol>
+          <p class="paper-more"><a class="text-link" href="publications.html">All papers and talks <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+        </div>
+        <div class="collab">
+          <div class="section-head">
+            <p class="eyebrow">Open to collaboration</p>
+            <h2>The questions we ask are global</h2>
+          </div>
+          <p>As a new group, we welcome collaboration from anywhere in the world. Whether you have a new research idea, a project proposal, a joint funding opportunity, or simply a shared curiosity about the deep human&ndash;environment past, we are open to exploring it together. If your interests align broadly with geoarchaeology, palaeoclimatology, organic geochemistry, or human&ndash;environment interactions, we would love to hear from you.</p>
+          <p>The lab is establishing GC-MS infrastructure, supported by ANRF funding, alongside a live rain gauge for monsoon monitoring, a department-supported micromorphology setup and micro- and macro-charcoal analyses. Led by Dr. Deepak Kumar Jha, BASIL is expanding its team of doctoral researchers, students, and collaborators.</p>
+          <p><a class="text-link" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a> &nbsp; <a class="text-link" href="facilities.html">See our facilities <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
         </div>
       </div>
-
-      <p class="about-lead" data-reveal="left">
-        Understanding how past climates shifted, vegetation transformed, and human communities adapted offers critical lessons for navigating today&rsquo;s environmental challenges. Our research addresses three broad questions:
-      </p>
-
-      <div class="question-grid">
-
-        <article class="question-card" data-reveal="left">
-          <h3>How did climate and ecosystems change over the Quaternary?</h3>
-          <p>
-            We use leaf-wax <i>n</i>-alkanes, macro-charcoal, and compound-specific
-            isotope analysis (&delta;<sup>13</sup>C, &delta;<sup>2</sup>H) to track
-            monsoon variability and vegetation dynamics.
-          </p>
-        </article>
-
-        <article class="question-card" data-reveal="left">
-          <h3>How did humans interact with and modify these environments?</h3>
-          <p>
-            We investigate prehistoric fire use, dietary practices, and migration
-            patterns in archaeological contexts.
-          </p>
-        </article>
-
-        <article class="question-card" data-reveal="left">
-          <h3>What can deep-time perspectives tell us about environmental resilience?</h3>
-          <p>
-            We draw on long-term human&ndash;environment records to inform questions
-            of sustainability and adaptation.
-          </p>
-        </article>
-
-      </div>
-
-      <p class="about-capacity" data-reveal="left">
-        The lab is establishing GC-MS infrastructure as an ongoing process supported by ANRF funding, alongside a live rain gauge for monsoon monitoring, a department-supported micromorphology setup and micro- and macro-charcoal analyses. We are actively building capacity for biomarker and geoarchaeological research. Led by Dr. Deepak Kumar Jha, BASIL is expanding its team of doctoral researchers, students, and collaborators.
-        <a href="facilities.html" class="inline-link">See our facilities <i class="fa-solid fa-arrow-right"></i></a>
-      </p>
-
-      <div class="collab-box" data-reveal="left">
-        <span class="box-tag">Open to Collaboration</span>
-        <h3>The questions we ask are global</h3>
-        <p>
-          As a new group, we welcome collaboration from anywhere in the world. Whether you have a new research idea, a project proposal, a joint funding opportunity, or simply a shared curiosity about the deep human&ndash;environment past, we are open to exploring it together. If your interests align broadly with geoarchaeology, palaeoclimatology, organic geochemistry, or human&ndash;environment interactions, we would love to hear from you.
-        </p>
-        <div class="box-footer">
-          <a href="contact.html" class="header-btn">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

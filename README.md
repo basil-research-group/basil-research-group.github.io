@@ -21,6 +21,7 @@ Edit a file, save it, refresh the browser — that's the whole workflow.
   - [Change the colours or fonts](#change-the-colours-or-fonts)
   - [Editing the navigation](#editing-the-navigation)
 - [Publishing to GitHub Pages](#publishing-to-github-pages)
+- [What visitors can do](#what-visitors-can-do)
 - [Things to know before you edit](#things-to-know-before-you-edit)
 
 ---
@@ -42,24 +43,26 @@ Then open <http://localhost:8777>. Stop it with `Ctrl+C`.
 
 ```
 .
-├── index.html            Home — intro, partner logos, news
-├── research.html         Research themes + funded projects
-├── team.html             Team members (one flat grid)
+├── index.html            Home: news ticker, introduction, questions, latest papers
+├── research.html         Research highlights, themes and funded projects
+├── team.html             Group photo and members
 ├── publications.html     Publication list (data comes from JS, see below)
-├── facilities.html       Instruments and lab infrastructure
-├── achievements.html     Research highlights + press coverage
-├── gallery.html          Photo gallery with lightbox
-├── contact.html          Contact details and profile links
+├── facilities.html       Major facilities + sortable instrument table
+├── achievements.html     News & Achievements: news, course, press coverage
+├── gallery.html          Photo gallery with full-size viewer
+├── contact.html          Contact details, profiles, searchable questions
+├── privacy.html          Privacy policy (what the site records)
+├── terms.html            Terms of use
 │
 ├── assets/
 │   ├── css/
 │   │   └── style.css         All styling. Colours are set at the very top.
 │   ├── js/
 │   │   ├── publications.js   ← THE PUBLICATION LIST. Edit this to add papers.
-│   │   └── app.js            Behaviour (menu, animations, filters, lightbox).
+│   │   └── app.js            Behaviour: theme, search, ticker, filters, viewer.
 │   ├── images/               Photos: people, articles, partner logos, gallery.
 │   ├── covers/               Journal cover images (optional — see below).
-│   └── logo/                 BASIL logo in SVG.
+│   └── logo/                 BASIL logo and the favicons.
 │
 └── README.md             This file.
 ```
@@ -121,79 +124,92 @@ in that journal**. Roughly 3:4 portrait, around 300px wide, is plenty.
 
 ### Add or remove a group member
 
-Open **`team.html`**. Everyone sits in a single grid with no hierarchy.
-Copy a whole `<div class="team-card"> ... </div>` block, paste it where you
-want the person to appear, and change the photo, name, role and institution.
+Open **`team.html`**. Everyone, the group leader included, sits in one grid
+with the same card. Copy a whole
+`<article class="member"> ... </article>` block, paste it where you want the
+person to appear, and change the photo, name, role, institution and email.
 
-Put the photo in `assets/images/` first. Square images look best — the card
-is a square, and the name and role appear over the photo on hover.
+Put the photo in `assets/images/` first. Square photos look best; the site
+crops every photo to a square.
 
 When someone leaves, move their card into the **Alumni** block near the
 bottom of the file and delete the `<!--` and `-->` markers around it.
 
 ### Add a photo to the gallery
 
-Open **`gallery.html`**, copy one `<div class="gallery-card"> ... </div>`
-block, and point it at your new file in
-`assets/images/wix_gallery_exact/`.
+Open **`gallery.html`**, copy one `<button class="gallery-card"> ... </button>`
+line, and change **both** file paths (`data-lightbox="..."` and `src="..."`)
+to your new file in `assets/images/wix_gallery_exact/`. Describe the photo in
+`alt="..."`; that text is what screen readers announce.
 
 Resize big photos first — anything over about 2000px wide is wasted and
 slows the page down.
 
-### Add a project, instrument, or highlight
+### Add news, a project, an instrument, or press coverage
 
-Same pattern in each case: open the page, copy one card block, edit it.
+Same pattern in each case: open the page, copy one block, edit it.
 
-| To add a…   | Open              | Copy the block                    |
-| ----------- | ----------------- | --------------------------------- |
-| Project     | `research.html`   | `<div class="project-card">`      |
-| Instrument  | `facilities.html` | `<article class="facility-card">` |
-| Highlight   | `achievements.html` | `<article class="blog-card">`   |
-| News item   | `index.html`      | `<div class="news-item-card">`    |
+| To add a…           | Open                | Copy the block                       |
+| ------------------- | ------------------- | ------------------------------------ |
+| News item           | `achievements.html` | `<article class="news-item">`        |
+| Line in the ticker  | `index.html`        | one `<li>` inside `ticker-track`     |
+| Project             | `research.html`     | `<article class="project">`          |
+| Research highlight  | `research.html`     | `<a class="highlight">`              |
+| Bench instrument    | `facilities.html`   | one `<tr> ... </tr>` row             |
+| Major facility      | `facilities.html`   | `<article class="facility-feature">` |
+| Press article       | `achievements.html` | `<article class="media-item">`       |
+| Newspaper clipping  | `achievements.html` | `<button class="press-card">`        |
+| Question            | `contact.html`      | `<details> ... </details>`           |
 
-`facilities.html` has a ready-made template near the bottom that's commented
-out — remove the `<!--` and `-->` around it to switch it on.
-
-**Press coverage** lives at the bottom of `achievements.html`. Each paper gets
-one `<article class="media-group">` block holding the paper title, its citation
-line, and a `<li>` per outlet. Copy a `<li>` to add another news item.
+**News and the ticker go together.** Add the full story to
+`achievements.html` and give it an `id`, for example `id="news-award"`. Then
+add one short line to the ticker on the home page that links to it:
+`<a href="achievements.html#news-award">`. Keep ticker lines to a bold label
+and a few words; it is a single line.
 
 ### Change the colours or fonts
 
-Everything lives in the first 90 lines of **`assets/css/style.css`**:
+Everything lives in section 1 at the top of **`assets/css/style.css`**:
 
 ```css
 :root {
-  --paper:  #FAF7F2;   /* page background */
-  --accent: #96341F;   /* brick red — buttons, links, highlights */
+  --bg:     #FAF7F2;   /* page background */
+  --accent: #96341F;   /* brick red: links and accent text */
+  --btn:    #96341F;   /* filled button background */
   --ink:    #23180F;   /* headings */
   ...
 }
 ```
 
-Change a value once and it updates everywhere. The site is light-only, so
-there is a single set of colours to keep track of.
+Change a value once and it updates everywhere. There are **two sets** of
+colours: the light theme in `:root`, and the dark theme just below it (it
+appears twice, once for visitors who press the theme button and once for
+visitors whose computer is set to dark). Change both when you change one.
+Keep text readable: body text needs a contrast ratio of at least 4.5 to 1
+against its background.
 
-Fonts are `--font-heading` and `--font-body` in the same block. If you swap
-in a different font, update the Google Fonts `<link>` in the `<head>` of
+Fonts are `--font-serif` (headings and reading text, Source Serif 4) and
+`--font-sans` (menus, buttons and labels, IBM Plex Sans). If you swap in a
+different font, update the Google Fonts `<link>` in the `<head>` of
 **every** HTML file too.
 
 ### Editing the navigation
 
 The header and footer are copied into every `.html` file. That's deliberate —
 it keeps the site dependency-free and lets search engines read each page —
-but it means **a nav change has to be made in all eight files**.
+but it means **a nav change has to be made in all ten files**.
 
 Find this block and edit it identically everywhere:
 
 ```html
 <ul class="nav-links" id="nav-links">
-  <li><a href="index.html" class="nav-link active">Home</a></li>
+  <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
   ...
 ```
 
-The `active` class marks the current page — it belongs on a different link
-in each file.
+`aria-current="page"` marks the current page; it belongs on a different link
+in each file. If you add a page, also add it to `SITE_PAGES` near the top of
+`assets/js/app.js` so the search box finds it.
 
 ---
 
@@ -231,20 +247,42 @@ provider add a `CNAME` record pointing it to `YOUR-USERNAME.github.io`.
 
 ---
 
+## What visitors can do
+
+All of this is in `assets/js/app.js` and needs no setup:
+
+- **Search the whole site** with the Search button, `/` or `Ctrl`+`K`. It
+  reads every page's headings, team members, instruments and the full
+  publication list. Press `?` for the list of keyboard shortcuts.
+- **Dark or light theme** (moon/sun button or `T`) and **larger text** (the
+  text-size button). Both are remembered.
+- **Publications:** search, filter by type and year, sort, copy a citation
+  or BibTeX, request a PDF, and **save papers** to a personal list.
+- **Facilities:** filter and sort the instrument table; click a photo to
+  enlarge it.
+- **Contact:** copy an email address with one click; search the questions.
+- **Share this page** (footer) opens the phone's share sheet, or copies the
+  link on a computer.
+
+---
+
 ## Things to know before you edit
 
 - **Publication counts are automatic.** Don't hard-code numbers anywhere;
   they're derived from `publications.js`.
-- **Animations degrade safely.** Content slides in as you scroll, but if
-  JavaScript is off, everything is simply visible. It also respects the
-  operating system's "reduce motion" setting.
+- **No scroll animations, on purpose.** Content is simply there. The only
+  moving part is the news ticker, which pauses on hover, has a pause button,
+  and stops entirely for visitors who turn on "reduce motion".
+- **Visitors' settings stay in their browser.** Theme, text size and saved
+  papers are kept in the visitor's own browser storage. Nothing is sent
+  anywhere; the privacy policy says so, so keep it that way.
 - **Images aren't optimised automatically.** Resize before adding: about
   1800px on the long edge is more than enough for full-width photos.
 - **Bump the cache stamp after editing CSS or JS.** Every page links the
-  stylesheet as `assets/css/style.css?v=20260930-2`, and the two scripts the
+  stylesheet as `assets/css/style.css?v=20261218-1`, and the two scripts the
   same way. GitHub Pages tells browsers to keep those files for ten minutes,
   so without a new number a visitor can keep seeing the old design after you
-  publish. Change the number in **all eight** `.html` files — today's date in
+  publish. Change the number in **all ten** `.html` files — today's date in
   `YYYYMMDD` works, with `-2`, `-3` and so on for a second change the same
   day. HTML and images need no stamp.
 - **Keep the quote marks and commas** in `publications.js`. A missing comma

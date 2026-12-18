@@ -4,293 +4,272 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Team - add or remove a member card in the single grid below
+  PAGE: Group photo, group leader and members
 
   HOW TO EDIT THIS PAGE
   ---------------------
   * Everything a visitor reads lives between <main> and </main> below.
-  * The header/nav and footer are repeated on every page. If you change them,
-    change them in ALL .html files (see README.md -> "Editing the navigation").
-  * Styling lives in assets/css/style.css - colours are set once at the top.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
   * Publications are DATA, not markup: edit assets/js/publications.js.
-  * See README.md in the project root for step-by-step instructions.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Team | BASIL | IIT (ISM) Dhanbad</title>
+  <title>Team | BASIL, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="Members of BASIL: group leader, faculty fellow, doctoral researchers, students and interns.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/team.html">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="Members of BASIL: group leader, doctoral researchers, students and collaborators.">
-  <meta name="keywords" content="BASIL, Biogeochemical Geoarchaeology Research Group, Deepak Kumar Jha, geoarchaeology, leaf wax biomarkers, n-alkanes, stable isotopes, Quaternary climate, IIT ISM Dhanbad, fire ecology, Belan Valley">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="Team | BASIL | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="Members of BASIL: group leader, doctoral researchers, students and collaborators.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Team | BASIL">
+  <meta property="og:description" content="Members of BASIL: group leader, faculty fellow, doctoral researchers, students and interns.">
+  <meta property="og:url" content="https://basil-research-group.github.io/team.html">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="research.html" class="nav-link">Research &amp; Projects</a></li>
-          <li><a href="team.html" class="nav-link active">Team</a></li>
+          <li><a href="team.html" class="nav-link" aria-current="page">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
           <li><a href="facilities.html" class="nav-link">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="achievements.html" class="nav-link">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-<section id="team" class="team-section">
-    <div class="container">
-      <div class="section-header center" data-reveal="left">
-        <span class="section-kicker">The Group</span>
-        <h2 class="section-title">Team</h2>
-        <p class="section-desc">The researchers, students and collaborators who make up the group.</p>
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow">The group</p>
+        <h1 class="page-title">Team</h1>
+        <p class="page-lead">The researchers, students and collaborators who make up BASIL.</p>
       </div>
+    </header>
 
-      <!-- Group photograph. Swap the file in assets/images/ to change it;
-           roughly 1600px wide is plenty. -->
-      <figure class="group-photo" data-reveal="fade">
-        <img src="assets/images/team_group_photo.jpg"
-             alt="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad"
-             width="1600" height="1200" decoding="async">
-      </figure>
+    <section class="section">
+      <div class="container">
+        <!-- Group photograph. Swap the file in assets/images/ to change it. -->
+        <figure class="group-photo">
+          <img src="assets/images/team_group_photo.jpg" width="1547" height="870" decoding="async"
+               alt="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+        </figure>
 
-      <!-- ---- MEMBERS ------------------------------------------------
-           One flat grid, no groupings. To add someone, copy a whole
-           <div class="team-card"> ... </div> block and change the photo,
-           name, role and institution. Put the photo in assets/images/
-           first; square images crop best.
-           ------------------------------------------------------------ -->
-      <div class="team-grid">
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/deepak_jha_team.jpg" alt="Dr. Deepak Kumar Jha" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Dr. Deepak Kumar Jha</h3>
-            <span class="member-role">Group Leader</span>
-            <p class="member-inst">Assistant Professor, IIT (ISM) Dhanbad, India</p>
+        <!-- ---- MEMBERS ------------------------------------------------
+             To add someone, copy a whole <article class="member"> block and
+             change the photo, name, role, institution and email. Put the
+             photo in assets/images/ first; square photos crop best.
+             ------------------------------------------------------------ -->
+        <h2 class="visually-hidden">Members</h2>
+        <div class="team-grid">
+          <article class="member" id="group-leader">
+            <img src="assets/images/deepak_jha_team.jpg" alt="Dr. Deepak Kumar Jha" width="560" height="560" loading="lazy" decoding="async">
+            <h3>Dr. Deepak Kumar Jha</h3>
+            <p class="member-role">Group Leader, Assistant Professor</p>
+            <p class="member-inst">Department of Applied Geology, IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:deepakgeo@iitism.ac.in">deepakgeo@iitism.ac.in</a>
-          </div>
-        </div>
-
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/member_belligraham_narzary.jpg" alt="Dr. Belligraham Narzary" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Dr. Belligraham Narzary</h3>
-            <span class="member-role">Centenary Early Faculty Fellow (CE2F)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/member_belligraham_narzary.jpg" alt="Dr. Belligraham Narzary" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Dr. Belligraham Narzary</h3>
+            <p class="member-role">Centenary Early Faculty Fellow (CE2F)</p>
             <p class="member-inst">Department of Applied Geology, IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:8033@iitism.ac.in">8033@iitism.ac.in</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/vimochani_tripathi.jpg" alt="Ms. Vimochani Tripathi" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Ms. Vimochani Tripathi</h3>
-            <span class="member-role">PhD Candidate</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/vimochani_tripathi.jpg" alt="Ms. Vimochani Tripathi" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Ms. Vimochani Tripathi</h3>
+            <p class="member-role">PhD Candidate</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:25dr0328@iitism.ac.in">25dr0328@iitism.ac.in</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/ayush_shrote.jpg" alt="Mr. Ayush Suresh Shrote" class="member-photo" width="268" height="268" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Mr. Ayush Suresh Shrote</h3>
-            <span class="member-role">PhD Candidate</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/ayush_shrote.jpg" alt="Mr. Ayush Suresh Shrote" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Mr. Ayush Suresh Shrote</h3>
+            <p class="member-role">PhD Candidate</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:26dr0170@iitism.ac.in">26dr0170@iitism.ac.in</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/shreya_shrey.jpg" alt="Ms. Shreya Shrey" class="member-photo" width="348" height="348" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Ms. Shreya Shrey</h3>
-            <span class="member-role">PhD Candidate (Part-Time)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/shreya_shrey.jpg" alt="Ms. Shreya Shrey" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Ms. Shreya Shrey</h3>
+            <p class="member-role">PhD Candidate (Part-Time)</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:26dp0101@iitism.ac.in">26dp0101@iitism.ac.in</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/hemant_vaishnav.jpg" alt="Mr. Hemant Vaishnav" class="member-photo" width="496" height="496" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Mr. Hemant Vaishnav</h3>
-            <span class="member-role">PhD Candidate</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/hemant_vaishnav.jpg" alt="Mr. Hemant Vaishnav" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Mr. Hemant Vaishnav</h3>
+            <p class="member-role">PhD Candidate</p>
             <p class="member-inst">Indira Gandhi National Tribal University, India</p>
             <a class="member-mail" href="mailto:vaishnavhk.igntu@gmail.com">vaishnavhk.igntu@gmail.com</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/mtech_student.jpg" alt="Mr. Aashin Krishna" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Mr. Aashin Krishna</h3>
-            <span class="member-role">Master's Thesis Student (Integrated M.Tech)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/mtech_student.jpg" alt="Mr. Aashin Krishna" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Mr. Aashin Krishna</h3>
+            <p class="member-role">Master&rsquo;s Thesis Student (Integrated M.Tech)</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:22JE0008@iitism.ac.in">22JE0008@iitism.ac.in</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/member_monalisa_behera.jpg" alt="Ms. Monalisa Behera" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Ms. Monalisa Behera</h3>
-            <span class="member-role">Master's Thesis Student (M.Sc. Tech.)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/member_monalisa_behera.jpg" alt="Ms. Monalisa Behera" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Ms. Monalisa Behera</h3>
+            <p class="member-role">Master&rsquo;s Thesis Student (M.Sc. Tech.)</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:monalisa21218@gmail.com">monalisa21218@gmail.com</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/member_vikash_sharma.jpg" alt="Mr. Vikash Kumar Sharma" class="member-photo" width="345" height="345" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Mr. Vikash Kumar Sharma</h3>
-            <span class="member-role">Master's Thesis Student (M.Sc. Tech.)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/member_vikash_sharma.jpg" alt="Mr. Vikash Kumar Sharma" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Mr. Vikash Kumar Sharma</h3>
+            <p class="member-role">Master&rsquo;s Thesis Student (M.Sc. Tech.)</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:iamvikash115@gmail.com">iamvikash115@gmail.com</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/member_swagarika_giri.jpg" alt="Ms. Swagarika Giri" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Ms. Swagarika Giri</h3>
-            <span class="member-role">Master's Thesis Student (M.Sc. Tech.)</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/member_swagarika_giri.jpg" alt="Ms. Swagarika Giri" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Ms. Swagarika Giri</h3>
+            <p class="member-role">Master&rsquo;s Thesis Student (M.Sc. Tech.)</p>
             <p class="member-inst">IIT (ISM) Dhanbad, India</p>
             <a class="member-mail" href="mailto:swagarikagiri1@gmail.com">swagarikagiri1@gmail.com</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/somya_goel.jpg" alt="Ms. Somya Goel" class="member-photo" width="440" height="440" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Ms. Somya Goel</h3>
-            <span class="member-role">Master's Research Student</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/somya_goel.jpg" alt="Ms. Somya Goel" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Ms. Somya Goel</h3>
+            <p class="member-role">Master&rsquo;s Research Student</p>
             <p class="member-inst">National Museum Institute, Delhi, India</p>
             <a class="member-mail" href="mailto:somyagoel2002@gmail.com">somyagoel2002@gmail.com</a>
-          </div>
-        </div>
-        <div class="team-card" data-reveal="left" tabindex="0">
-          <div class="member-photo-container">
-            <img src="assets/images/kumar_twarit.jpg" alt="Mr. Kumar Twarit" class="member-photo" width="560" height="560" decoding="async">
-          </div>
-          <div class="member-info">
-            <h3 class="member-name">Mr. Kumar Twarit</h3>
-            <span class="member-role">Intern</span>
+          </article>
+          <article class="member">
+            <img src="assets/images/kumar_twarit.jpg" alt="Mr. Kumar Twarit" width="400" height="400" loading="lazy" decoding="async">
+            <h3>Mr. Kumar Twarit</h3>
+            <p class="member-role">Intern</p>
             <p class="member-inst">IISER Mohali, India</p>
             <a class="member-mail" href="mailto:ms23018@iisermohali.ac.in">ms23018@iisermohali.ac.in</a>
-          </div>
+          </article>
         </div>
-      </div>
 
-      <!-- ---- ALUMNI -------------------------------------------------
-           When someone leaves, move their card into this block and
-           remove the comment markers around it.
+        <!-- ---- ALUMNI -------------------------------------------------
+             When someone leaves, move their block here and remove the
+             comment markers around this section.
 
-      <h3 class="people-group-title" data-reveal="left">Alumni</h3>
-      <div class="team-grid">
-        ... paste member cards here ...
+        <h2 class="section-head" style="margin-top:4rem">Alumni</h2>
+        <div class="team-grid">
+          ... member blocks ...
+        </div>
+        -->
       </div>
-      -->
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,31 +1,29 @@
 /* ==========================================================================
    BASIL - site behaviour
    --------------------------------------------------------------------------
-   Theme toggle, mobile menu, scroll animations, gallery lightbox and the
-   publications filter. Every function bails out quietly if the elements it
-   needs are not on the current page, so this one file is safe to load
-   everywhere.
+   One file, loaded on every page. Each part checks for the elements it
+   needs and does nothing if they are missing, so it is safe everywhere.
 
    The publication DATA lives in publications.js - edit that, not this.
-   Section index:
-     1. Setup & constants          6. Scroll reveal animations
-     2. Page initialiser           7. Derived counts (filter labels, years)
-     3. Mobile menu                8. Gallery lightbox
-     4. Header, progress, top      9. Publications search & filter
-     5. Scroll spy                10. PDF requests from Publications
-                                 11. Visitor counter (footer)
+
+    1. Shared helpers (storage, escaping, toast, clipboard)
+    2. Display preferences: dark theme, text size
+    3. Navigation: mobile menu, reading progress, back to top
+    4. News ticker (home page)
+    5. Home page: publication count, latest papers
+    6. Publications: search, filters, sort, saved papers, citations
+    7. Facilities: instrument table filter and sort
+    8. Contact: PDF requests, FAQ search
+    9. Image viewer (gallery and press clippings)
+   10. Site search
+   11. Keyboard shortcuts
+   12. Share and copy buttons
+   13. Visitor counter (footer)
    ========================================================================== */
 
-// --------------------------------------------------------------------------
-// 2. Application Initializer
-// --------------------------------------------------------------------------
-const PREFERS_REDUCED_MOTION =
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Filled in by initScrollAnimations so dynamically rendered cards can animate too.
-const REVEAL = { observe: null };
-
-// Surnames + initials of group members, highlighted in every author list.
+// Surnames + initials of group members, underlined in every author list.
 // Add a line when someone joins; matching is on the start of the name.
 const GROUP_AUTHORS = [
   'Jha, D.',        // Deepak Kumar Jha (PI)
@@ -36,603 +34,873 @@ const GROUP_AUTHORS = [
   'Goel, S.',
 ];
 
+// Every page on the site, for the search box. Add a line if you add a page.
+const SITE_PAGES = [
+  { url: 'index.html',        title: 'Home' },
+  { url: 'research.html',     title: 'Research & Projects' },
+  { url: 'team.html',         title: 'Team' },
+  { url: 'publications.html', title: 'Publications' },
+  { url: 'facilities.html',   title: 'Facilities' },
+  { url: 'achievements.html', title: 'News & Achievements' },
+  { url: 'gallery.html',      title: 'Gallery' },
+  { url: 'contact.html',      title: 'Contact' },
+  { url: 'privacy.html',      title: 'Privacy policy' },
+  { url: 'terms.html',        title: 'Terms of use' },
+];
+
+const PUBS = (typeof PUBLICATIONS !== 'undefined') ? PUBLICATIONS : [];
+
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileMenu();
-  initHeaderState();
-  initScrollSpy();
-  initDerivedCounts();
-  initNewsMarquee();
-  initScrollAnimations();
-  initGalleryLightbox();
-  initPublicationsHub();
+  initPreferences();
+  initNavigation();
+  initTicker();
+  initHome();
+  initPublications();
+  initInstrumentTable();
   initPdfRequest();
+  initFaq();
+  initLightbox();
+  initSiteSearch();
+  initShortcuts();
+  initShareAndCopy();
   initVisitorCount();
 });
 
+
 // --------------------------------------------------------------------------
-// 3. Mobile Navigation Menu
+// 1. Shared helpers
 // --------------------------------------------------------------------------
-function initMobileMenu() {
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const navLinks = document.getElementById('nav-links');
 
-  if (!menuBtn || !navLinks) return;
+// localStorage can throw (private windows, blocked storage), so every read
+// and write goes through these and simply does nothing if it fails.
+const store = {
+  get(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch (e) { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+  }
+};
 
-  menuBtn.setAttribute('aria-expanded', 'false');
-
-  // Replays the staggered item animation every time the menu is opened,
-  // rather than relying on display:none -> flex to restart it.
-  const replayStagger = () => {
-    if (PREFERS_REDUCED_MOTION) return;
-    navLinks.querySelectorAll('li').forEach(li => {
-      li.style.animation = 'none';
-      void li.offsetWidth;        // force reflow
-      li.style.animation = '';
-    });
-  };
-
-  menuBtn.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('active');
-    if (open) replayStagger();
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.innerHTML = open
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
-  });
-
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-  });
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-// --------------------------------------------------------------------------
-// 4. Sticky Header, Scroll Progress Bar & Back-to-Top Button
-// --------------------------------------------------------------------------
-function initHeaderState() {
-  const header = document.getElementById('header');
-  const progress = document.getElementById('scroll-progress');
-  const fab = document.getElementById('scroll-top-fab');
+// Wraps the search term in <mark> inside text that is already escaped
+function highlight(escaped, query) {
+  if (!query) return escaped;
+  const terms = query.split(/\s+/).filter(t => t.length > 1)
+    .map(t => escapeHtml(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!terms.length) return escaped;
+  return escaped.replace(new RegExp(`(${terms.join('|')})`, 'gi'), '<mark>$1</mark>');
+}
 
-  const update = () => {
-    const scrolled = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? Math.min(scrolled / max, 1) : 0;
+let toastTimer = null;
+function toast(message, icon = 'fa-check') {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i> ${escapeHtml(message)}`;
+  el.classList.add('is-shown');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-shown'), 2600);
+}
 
-    if (header) header.classList.toggle('scrolled', scrolled > 12);
-    if (progress) progress.style.transform = `scaleX(${ratio})`;
-    if (fab) fab.classList.toggle('show', scrolled > 600);
+function copyText(text, message = 'Copied to clipboard') {
+  const fallback = () => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    return ok;
   };
 
-  // rAF-throttled so the handler never runs more than once per frame
+  const done = ok => toast(ok ? message : 'Could not copy. Select the text and copy it by hand.',
+                           ok ? 'fa-check' : 'fa-triangle-exclamation');
+
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback()));
+  }
+  done(fallback());
+  return Promise.resolve();
+}
+
+function isTyping(target) {
+  return target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+}
+
+
+// --------------------------------------------------------------------------
+// 2. Display preferences
+//    The saved choice is applied by a short script in each page's <head>
+//    before anything paints, so there is no flash of the wrong theme.
+// --------------------------------------------------------------------------
+const TEXT_SIZES = ['normal', 'large', 'larger'];
+
+function currentTheme() {
+  const set = document.documentElement.dataset.theme;
+  if (set) return set;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function setTheme(theme, announce) {
+  document.documentElement.dataset.theme = theme;
+  store.set('basil-theme', theme);
+  syncThemeButton();
+  if (announce) toast(theme === 'dark' ? 'Dark theme on' : 'Light theme on', theme === 'dark' ? 'fa-moon' : 'fa-sun');
+}
+
+function syncThemeButton() {
+  const btn = document.getElementById('theme-btn');
+  if (!btn) return;
+  const dark = currentTheme() === 'dark';
+  btn.innerHTML = `<i class="fa-solid ${dark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
+  btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  btn.title = dark ? 'Light theme (T)' : 'Dark theme (T)';
+}
+
+function toggleTheme() { setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); }
+
+function initPreferences() {
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    syncThemeButton();
+    themeBtn.addEventListener('click', () => toggleTheme());
+    // Follow the system setting live until the visitor picks a theme
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeButton);
+  }
+
+  const sizeBtn = document.getElementById('text-size-btn');
+  if (sizeBtn) {
+    const sync = () => {
+      const size = document.documentElement.dataset.textSize || 'normal';
+      sizeBtn.setAttribute('aria-label', `Text size: ${size}. Click to change.`);
+      sizeBtn.title = `Text size: ${size}`;
+      sizeBtn.setAttribute('aria-pressed', String(size !== 'normal'));
+    };
+    sync();
+    sizeBtn.addEventListener('click', () => {
+      const now = document.documentElement.dataset.textSize || 'normal';
+      const next = TEXT_SIZES[(TEXT_SIZES.indexOf(now) + 1) % TEXT_SIZES.length];
+      if (next === 'normal') delete document.documentElement.dataset.textSize;
+      else document.documentElement.dataset.textSize = next;
+      store.set('basil-text-size', next === 'normal' ? null : next);
+      sync();
+      toast(`Text size: ${next}`, 'fa-text-height');
+    });
+  }
+}
+
+
+// --------------------------------------------------------------------------
+// 3. Navigation, reading progress, back to top
+// --------------------------------------------------------------------------
+function initNavigation() {
+  const btn = document.getElementById('menu-btn');
+  const links = document.getElementById('nav-links');
+
+  if (btn && links) {
+    const setOpen = open => {
+      links.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.innerHTML = `<i class="fa-solid ${open ? 'fa-xmark' : 'fa-bars'}" aria-hidden="true"></i>`;
+    };
+    btn.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+    links.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && links.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+    // Close when clicking outside the navigation. composedPath() is used
+    // because the button's icon is replaced on click, so e.target may no
+    // longer be in the page by the time this runs.
+    document.addEventListener('click', e => {
+      const inside = e.composedPath().some(n => n.classList && n.classList.contains('site-nav'));
+      if (links.classList.contains('is-open') && !inside) setOpen(false);
+    });
+  }
+
+  const progress = document.getElementById('scroll-progress');
+  const toTop = document.getElementById('to-top');
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    if (toTop) toTop.classList.toggle('is-shown', window.scrollY > 700);
+  };
+
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => {
-      update();
-      ticking = false;
-    });
+    requestAnimationFrame(() => { update(); ticking = false; });
   }, { passive: true });
-
   window.addEventListener('resize', update, { passive: true });
-
-  if (fab) {
-    fab.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: PREFERS_REDUCED_MOTION ? 'auto' : 'smooth'
-      });
-    });
-  }
-
   update();
-}
 
-// --------------------------------------------------------------------------
-// 5. Scroll Spy — highlights the nav link for the section in view
-// --------------------------------------------------------------------------
-function initScrollSpy() {
-  const links = Array.from(document.querySelectorAll('.nav-link'));
-  if (!links.length) return;
-
-  const map = new Map();
-  links.forEach(link => {
-    const id = link.getAttribute('href');
-    if (!id || !id.startsWith('#')) return;
-    const section = document.querySelector(id);
-    if (section) map.set(section, link);
-  });
-
-  if (!map.size) return;
-
-  const setActive = (link) => {
-    links.forEach(l => l.classList.toggle('active', l === link));
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    // Pick the visible section closest to the top of the viewport
-    const visible = entries
-      .filter(e => e.isIntersecting)
-      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-
-    if (visible) setActive(map.get(visible.target));
-  }, { rootMargin: '-80px 0px -55% 0px', threshold: 0 });
-
-  map.forEach((_, section) => observer.observe(section));
-}
-
-// --------------------------------------------------------------------------
-// 6. Scroll Reveal Animations (pop-in, auto-staggered per group)
-// --------------------------------------------------------------------------
-function initScrollAnimations() {
-  const items = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (!items.length) return;
-
-  if (PREFERS_REDUCED_MOTION || !('IntersectionObserver' in window)) {
-    items.forEach(el => el.classList.add('is-visible'));
-    return;
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+      const main = document.getElementById('main');
+      if (main) main.focus({ preventScroll: true });
+    });
   }
-
-  // Siblings reveal one after another rather than all at once. Sliding
-  // content gets a longer step so the cascade reads clearly left-to-right.
-  const seen = new Map();
-  items.forEach(el => {
-    const parent = el.parentElement;
-    const index = seen.get(parent) || 0;
-    seen.set(parent, index + 1);
-
-    const slides = el.dataset.reveal === 'left' || el.dataset.reveal === 'right';
-    const step = slides ? 120 : 70;
-    const cap = slides ? 720 : 400;
-    el.style.setProperty('--reveal-delay', `${Math.min(index * step, cap)}ms`);
-  });
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      obs.unobserve(entry.target);   // reveal once, then stop watching
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-  items.forEach(el => observer.observe(el));
-
-  // Publication cards are built after this runs, so expose the observer for
-  // them; without it the list was the one part of the site that never animated.
-  REVEAL.observe = (el) => {
-    el.style.setProperty('--reveal-delay', '0ms');
-    observer.observe(el);
-  };
-
-  // Safety net: anything already on screen after load is shown regardless,
-  // so content is never left invisible if the observer doesn't fire.
-  window.addEventListener('load', () => {
-    items.forEach(el => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('is-visible');
-        observer.unobserve(el);
-      }
-    });
-  });
 }
 
+
 // --------------------------------------------------------------------------
-// 6-B. News Ticker
-// Clones the cards once so the track can slide -50% and loop seamlessly,
-// then sets the duration from the real width to keep the speed constant
-// however many updates are listed.
+// 4. News ticker
+//    The list is copied once so the strip can slide by half its width and
+//    loop without a jump. The speed stays the same however many items
+//    there are. It pauses on hover, on keyboard focus, and with the button.
 // --------------------------------------------------------------------------
-function initNewsMarquee() {
-  const marquee = document.getElementById('news-marquee');
-  const track = document.getElementById('news-track');
-  if (!marquee || !track) return;
+function initTicker() {
+  const ticker = document.getElementById('ticker');
+  const track = document.getElementById('ticker-track');
+  if (!ticker || !track || REDUCED_MOTION) return;
 
-  const cards = Array.from(track.children);
-  if (!cards.length) return;
-
-  if (PREFERS_REDUCED_MOTION) return;   // CSS falls back to a scrollable row
-
-  // Duplicate for the seamless loop; the copies are decorative only
-  cards.forEach(card => {
-    const copy = card.cloneNode(true);
+  Array.from(track.children).forEach(item => {
+    const copy = item.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
     track.appendChild(copy);
   });
 
-  // ~70 pixels per second, so more cards means a longer cycle, not a faster one
   const setSpeed = () => {
     const distance = track.scrollWidth / 2;
-    track.style.setProperty('--marquee-duration', `${Math.max(20, distance / 70)}s`);
+    track.style.setProperty('--ticker-duration', `${Math.max(25, distance / 55)}s`);
   };
-
   setSpeed();
   window.addEventListener('resize', setSpeed, { passive: true });
+
+  const toggle = document.getElementById('ticker-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const paused = ticker.classList.toggle('is-paused');
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Play news ticker' : 'Pause news ticker');
+      toggle.innerHTML = `<i class="fa-solid ${paused ? 'fa-play' : 'fa-pause'}" aria-hidden="true"></i>`;
+    });
+  }
 }
 
-// --------------------------------------------------------------------------
-// 7. Derived Counts
-// Every number shown on the page is computed from the PUBLICATIONS dataset,
-// so filter labels, the hero button and the stat tiles can never disagree.
-// --------------------------------------------------------------------------
-function initDerivedCounts() {
-  const journals = PUBLICATIONS.filter(p => p.type === 'journal').length;
-  const talks = PUBLICATIONS.filter(p => p.type === 'conference').length;
 
-  const setText = (selector, text) => {
-    const el = document.querySelector(selector);
-    if (el) el.textContent = text;
+// --------------------------------------------------------------------------
+// 5. Home page
+// --------------------------------------------------------------------------
+function initHome() {
+  const heroBtn = document.getElementById('hero-pubs');
+  if (heroBtn && PUBS.length) heroBtn.textContent = `Browse ${PUBS.length} publications`;
+
+  const list = document.getElementById('recent-papers');
+  if (!list || !PUBS.length) return;
+
+  // The catalogue is kept newest-first, so the first journal articles are
+  // the latest ones.
+  const latest = PUBS.filter(p => p.type === 'journal').slice(0, 4);
+  list.innerHTML = latest.map(p => {
+    const title = escapeHtml(p.title);
+    const link = p.doi
+      ? `<a class="paper-title" href="https://doi.org/${escapeHtml(p.doi)}" target="_blank" rel="noopener">${title}</a>`
+      : `<span class="paper-title">${title}</span>`;
+    return `<li><span class="paper-year">${p.year || ''}</span>
+      <div>${link}<span class="paper-journal"><i>${escapeHtml(p.journal || '')}</i></span></div></li>`;
+  }).join('');
+}
+
+
+// --------------------------------------------------------------------------
+// 6. Publications
+// --------------------------------------------------------------------------
+function initPublications() {
+  const container = document.getElementById('pub-list');
+  if (!container) return;
+
+  const search = document.getElementById('pub-search');
+  const yearSelect = document.getElementById('pub-year');
+  const sortSelect = document.getElementById('pub-sort');
+  const count = document.getElementById('pub-count');
+
+  // Filter buttons and the year list are built from the data, so the
+  // numbers on them can never disagree with the list.
+  const counts = {
+    all: PUBS.length,
+    journal: PUBS.filter(p => p.type === 'journal').length,
+    conference: PUBS.filter(p => p.type === 'conference').length,
+    thesis: PUBS.filter(p => p.type === 'thesis').length,
   };
 
-  setText('.pub-type-btn[data-type="journal"]', `Journal Articles (${journals})`);
-  setText('.pub-type-btn[data-type="conference"]', `Conference (${talks})`);
-
-  // A Thesis button only appears if the catalog actually contains one
-  const theses = PUBLICATIONS.filter(p => p.type === 'thesis').length;
-  const confBtn = document.querySelector('.pub-type-btn[data-type="conference"]');
-  if (theses && confBtn && !document.querySelector('.pub-type-btn[data-type="thesis"]')) {
-    const btn = document.createElement('button');
-    btn.className = 'pub-type-btn';
-    btn.dataset.type = 'thesis';
-    btn.textContent = `Thesis (${theses})`;
-    confBtn.insertAdjacentElement('afterend', btn);
+  // A Thesis button appears only if the catalogue contains a thesis
+  const savedSlot = document.querySelector('[data-pub-type="saved"]');
+  if (counts.thesis && savedSlot) {
+    savedSlot.insertAdjacentHTML('beforebegin',
+      '<button type="button" data-pub-type="thesis" aria-pressed="false">Theses <span class="n"></span></button>');
   }
+  const typeBtns = Array.from(document.querySelectorAll('[data-pub-type]'));
+  typeBtns.forEach(btn => {
+    const type = btn.dataset.pubType;
+    if (counts[type] !== undefined) btn.querySelector('.n').textContent = counts[type];
+  });
 
-  // Year dropdown is built from the years actually present in the catalog
-  const yearSelect = document.getElementById('pub-year-select');
+  const years = [...new Set(PUBS.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
   if (yearSelect) {
-    const years = [...new Set(PUBLICATIONS.map(p => p.year).filter(Boolean))].sort((a, b) => b - a);
-    yearSelect.innerHTML =
-      `<option value="all">All Years (${years[years.length - 1]}–${years[0]})</option>` +
+    yearSelect.innerHTML = `<option value="all">All years</option>` +
       years.map(y => `<option value="${y}">${y}</option>`).join('');
   }
 
-  const heroPubBtn = document.querySelector('.hero-cta .btn-primary');
-  if (heroPubBtn) {
-    heroPubBtn.innerHTML =
-      `<i class="fa-solid fa-book-open"></i> Publications (${PUBLICATIONS.length})`;
-  }
+  let saved = new Set(store.get('basil-saved', []));
+  const savedBtn = typeBtns.find(b => b.dataset.pubType === 'saved');
+  const syncSavedCount = () => { if (savedBtn) savedBtn.querySelector('.n').textContent = saved.size; };
+  syncSavedCount();
 
+  // A link may arrive pre-filtered: publications.html?q=fire or ?type=journal
+  const params = new URLSearchParams(location.search);
+  const state = {
+    type: ['journal', 'conference', 'thesis', 'saved'].includes(params.get('type')) ? params.get('type') : 'all',
+    year: 'all',
+    sort: 'new',
+    query: (params.get('q') || '').trim(),
+  };
+  if (search && state.query) search.value = state.query;
+
+  const render = () => {
+    const q = state.query.toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+
+    let items = PUBS.filter(p => {
+      if (state.type === 'saved' ? !saved.has(p.id) : (state.type !== 'all' && p.type !== state.type)) return false;
+      if (state.year !== 'all' && String(p.year) !== state.year) return false;
+      if (!terms.length) return true;
+      const hay = [p.title, (p.authors || []).join(' '), p.journal, p.year].join(' ').toLowerCase();
+      return terms.every(t => hay.includes(t));
+    });
+
+    // Stable sorts keep the catalogue's own order within a year
+    if (state.sort === 'old') items = items.slice().reverse();
+    if (state.sort === 'title') items = items.slice().sort((a, b) => a.title.localeCompare(b.title));
+
+    typeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pubType === state.type)));
+
+    if (count) {
+      count.textContent = items.length === PUBS.length
+        ? `Showing all ${items.length}`
+        : `Showing ${items.length} of ${PUBS.length}`;
+    }
+
+    if (!items.length) {
+      container.innerHTML = state.type === 'saved' && !saved.size
+        ? `<div class="empty-state"><strong>No saved papers yet</strong>Press <i class="fa-regular fa-bookmark"></i> Save on any paper to keep it here. Your list is stored only in this browser.</div>`
+        : `<div class="empty-state"><strong>Nothing matches</strong>Try another word, or <button class="action" type="button" data-clear-filters>clear all filters</button>.</div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(p => renderPub(p, state.query, saved.has(p.id))).join('');
+    container.querySelectorAll('.pub-cover img').forEach(img => img.addEventListener('error', () => img.remove()));
+  };
+
+  container.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.hasAttribute('data-clear-filters')) {
+      Object.assign(state, { type: 'all', year: 'all', query: '' });
+      if (search) search.value = '';
+      if (yearSelect) yearSelect.value = 'all';
+      render();
+      return;
+    }
+    const pub = PUBS.find(p => String(p.id) === btn.closest('.pub')?.dataset.id);
+    if (!pub) return;
+
+    if (btn.dataset.act === 'cite') copyText(buildCitation(pub), 'Citation copied');
+    if (btn.dataset.act === 'bibtex') copyText(buildBibtex(pub), 'BibTeX copied');
+    if (btn.dataset.act === 'save') {
+      if (saved.has(pub.id)) saved.delete(pub.id); else saved.add(pub.id);
+      store.set('basil-saved', [...saved]);
+      syncSavedCount();
+      const on = saved.has(pub.id);
+      toast(on ? 'Saved. Find it under Saved.' : 'Removed from Saved', on ? 'fa-bookmark' : 'fa-check');
+      if (state.type === 'saved') render();
+      else {
+        btn.setAttribute('aria-pressed', String(on));
+        btn.innerHTML = saveLabel(on);
+      }
+    }
+  });
+
+  typeBtns.forEach(btn => btn.addEventListener('click', () => { state.type = btn.dataset.pubType; render(); }));
+  if (yearSelect) yearSelect.addEventListener('change', () => { state.year = yearSelect.value; render(); });
+  if (sortSelect) sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; render(); });
+  if (search) search.addEventListener('input', () => { state.query = search.value.trim(); render(); });
+
+  render();
 }
 
+function saveLabel(on) {
+  return `<i class="fa-${on ? 'solid' : 'regular'} fa-bookmark" aria-hidden="true"></i> ${on ? 'Saved' : 'Save'}`;
+}
+
+function renderPub(p, query, isSaved) {
+  const LABEL = { journal: 'Journal article', conference: 'Conference talk', thesis: 'Thesis' };
+  const mark = v => highlight(escapeHtml(v), query);
+  const authors = (p.authors || []).map(name => {
+    const marked = mark(name);
+    return isGroupMember(name) ? `<span class="pub-author-me">${marked}</span>` : marked;
+  }).join('; ');
+
+  const cover = p.journal ? `
+    <div class="pub-cover" aria-hidden="true">
+      <span class="pub-cover-fallback">${escapeHtml(p.journal)}</span>
+      ${p.cover ? `<img src="${escapeHtml(p.cover)}" alt="" loading="lazy">` : ''}
+    </div>` : '<div></div>';
+
+  return `
+  <article class="pub" data-id="${p.id}">
+    <div>
+      <p class="pub-meta"><span class="pub-type">${LABEL[p.type] || 'Publication'}</span> &middot; ${p.year || ''}</p>
+      <p class="pub-cite">${authors ? authors + ' ' : ''}(${p.year}).
+        <span class="pub-title">${mark(p.title)}</span>.
+        ${p.journal ? `<i>${mark(p.journal)}</i>` : ''}${p.details ? `, ${escapeHtml(p.details)}` : ''}.</p>
+      <div class="pub-actions">
+        ${p.doi ? `<a class="action" href="https://doi.org/${escapeHtml(p.doi)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View article</a>` : ''}
+        <a class="action" href="contact.html?paper=${encodeURIComponent(p.title)}#request-pdf"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Request PDF</a>
+        <button class="action" type="button" data-act="cite"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy citation</button>
+        <button class="action" type="button" data-act="bibtex"><i class="fa-solid fa-code" aria-hidden="true"></i> BibTeX</button>
+        <button class="action" type="button" data-act="save" aria-pressed="${isSaved}">${saveLabel(isSaved)}</button>
+      </div>
+    </div>
+    ${cover}
+  </article>`;
+}
+
+function isGroupMember(name) {
+  return GROUP_AUTHORS.some(g => name.toLowerCase().startsWith(g.toLowerCase()));
+}
+
+function buildCitation(p) {
+  const bits = [];
+  if (p.authors && p.authors.length) bits.push(p.authors.join('; '));
+  if (p.year) bits.push(`(${p.year}).`);
+  bits.push(`${p.title}.`);
+  if (p.journal) bits.push(p.journal + (p.details ? `, ${p.details}` : '') + '.');
+  if (p.doi) bits.push(`https://doi.org/${p.doi}`);
+  return bits.join(' ');
+}
+
+function buildBibtex(p) {
+  const first = ((p.authors && p.authors[0]) || 'basil').split(',')[0].replace(/[^A-Za-z]/g, '');
+  const word = (p.title.match(/[A-Za-z]{4,}/) || ['paper'])[0];
+  const key = `${first}${p.year || ''}${word}`.toLowerCase();
+  const fields = [['author', (p.authors || []).join(' and ')], ['title', `{${p.title}}`], ['year', p.year]];
+
+  if (p.type === 'conference') fields.push(['booktitle', p.journal]);
+  else fields.push(['journal', p.journal]);
+
+  // details look like "394(6829), 1220-1225", "12, 100098" or just "113556"
+  const d = (p.details || '').trim();
+  let m;
+  if ((m = d.match(/^(\d+)\(([^)]+)\),\s*(.+)$/))) fields.push(['volume', m[1]], ['number', m[2]], ['pages', m[3].replace('-', '--')]);
+  else if ((m = d.match(/^(\d+),\s*(.+)$/))) fields.push(['volume', m[1]], ['pages', m[2].replace('-', '--')]);
+  else if (d) fields.push(['pages', d.replace('-', '--')]);
+  if (p.doi) fields.push(['doi', p.doi]);
+
+  const body = fields.filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(',\n');
+  return `@${p.type === 'conference' ? 'inproceedings' : 'article'}{${key},\n${body}\n}`;
+}
+
+
 // --------------------------------------------------------------------------
-// 8. Gallery Lightbox
+// 7. Facilities: instrument table
 // --------------------------------------------------------------------------
-function initGalleryLightbox() {
-  // Gallery photos and press clippings both use this viewer
-  const cards = Array.from(document.querySelectorAll('.gallery-card, .press-card'));
-  const box = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  const counter = document.getElementById('lightbox-counter');
+function initInstrumentTable() {
+  const table = document.getElementById('instrument-table');
+  if (!table) return;
 
-  if (!cards.length || !box || !img) return;
+  const tbody = table.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  const filter = document.getElementById('instrument-filter');
+  const empty = document.getElementById('instrument-empty');
 
-  const sources = cards.map(card => {
-    const el = card.querySelector('img');
-    return { src: el ? el.src : '', alt: el ? el.alt : '' };
-  });
+  if (filter) {
+    filter.addEventListener('input', () => {
+      const terms = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach(row => {
+        const match = terms.every(t => row.textContent.toLowerCase().includes(t));
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
 
-  let index = 0;
-  let lastFocused = null;
-
-  const show = (i) => {
-    index = (i + sources.length) % sources.length;
-    img.src = sources[index].src;
-    img.alt = sources[index].alt;
-    if (counter) counter.textContent = `${index + 1} / ${sources.length}`;
-  };
-
-  const open = (i) => {
-    lastFocused = document.activeElement;
-    show(i);
-    box.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    const closeBtn = document.getElementById('lightbox-close');
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const close = () => {
-    box.classList.remove('open');
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-  };
-
-  cards.forEach((card, i) => {
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `Open image ${i + 1} of ${cards.length} at full size`);
-
-    card.addEventListener('click', () => open(i));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open(i);
-      }
+  table.querySelectorAll('th[data-sort]').forEach(th => {
+    const btn = th.querySelector('button');
+    btn.addEventListener('click', () => {
+      const col = Number(th.dataset.sort);
+      const asc = th.getAttribute('aria-sort') !== 'ascending';
+      table.querySelectorAll('th[data-sort]').forEach(h => h.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      rows.slice().sort((a, b) => {
+        const x = a.cells[col].textContent.trim();
+        const y = b.cells[col].textContent.trim();
+        return asc ? x.localeCompare(y) : y.localeCompare(x);
+      }).forEach(r => tbody.appendChild(r));
     });
   });
+}
 
-  const bind = (id, fn) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
-  };
 
-  bind('lightbox-close', close);
-  bind('lightbox-prev', () => show(index - 1));
-  bind('lightbox-next', () => show(index + 1));
+// --------------------------------------------------------------------------
+// 8. Contact page
+//    "Request PDF" on the Publications page links to
+//    contact.html?paper=<title>#request-pdf. The paper is named here and
+//    its title goes into the subject line of both email links.
+// --------------------------------------------------------------------------
+function initPdfRequest() {
+  const note = document.getElementById('pdf-request-note');
+  if (!note) return;
+  const paper = new URLSearchParams(location.search).get('paper');
+  if (!paper) return;
 
-  // Click the backdrop (but not the image) to dismiss
-  box.addEventListener('click', (e) => {
-    if (e.target === box) close();
+  const title = paper.trim().slice(0, 300);
+  note.innerHTML = `<i class="fa-regular fa-file-pdf" aria-hidden="true"></i> You asked for a PDF of
+    <strong>${escapeHtml(title)}</strong>. The subject line is filled in for you: choose either address above.`;
+  note.hidden = false;
+
+  const subject = encodeURIComponent(`PDF request: ${title}`);
+  document.querySelectorAll('.contact-mail').forEach(link => {
+    link.href = `${link.getAttribute('href').split('?')[0]}?subject=${subject}`;
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (!box.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
+  const block = document.getElementById('request-pdf');
+  if (block) {
+    block.classList.add('is-flagged');
+    setTimeout(() => block.classList.remove('is-flagged'), 3000);
+  }
+}
+
+function initFaq() {
+  const input = document.getElementById('faq-search');
+  const list = document.getElementById('faq-list');
+  if (!input || !list) return;
+
+  const items = Array.from(list.querySelectorAll('details'));
+  const empty = document.getElementById('faq-empty');
+
+  input.addEventListener('input', () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach(item => {
+      const match = terms.every(t => item.textContent.toLowerCase().includes(t));
+      item.hidden = !match;
+      // Open the matches so the answer is visible straight away
+      if (terms.length) item.open = match;
+      if (match) shown++;
+    });
+    if (!terms.length) items.forEach(item => { item.open = false; });
+    if (empty) empty.hidden = shown > 0;
+  });
+}
+
+
+// --------------------------------------------------------------------------
+// 9. Image viewer
+//    Any button with data-lightbox opens its image full size. Arrow keys
+//    move between the images on the page; Escape closes.
+// --------------------------------------------------------------------------
+function initLightbox() {
+  const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+  if (!triggers.length) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-label', 'Image viewer');
+  dialog.innerHTML = `
+    <div class="lightbox-stage"><img alt=""></div>
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Close viewer"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <p class="lightbox-count" aria-live="polite"></p>`;
+  document.body.appendChild(dialog);
+
+  const img = dialog.querySelector('img');
+  const countEl = dialog.querySelector('.lightbox-count');
+  const items = triggers.map(t => {
+    const thumb = t.querySelector('img');
+    return { src: t.dataset.lightbox || (thumb && thumb.src), alt: thumb ? thumb.alt : '' };
+  });
+  let index = 0;
+
+  const show = i => {
+    index = (i + items.length) % items.length;
+    img.src = items[index].src;
+    img.alt = items[index].alt;
+    countEl.textContent = `${index + 1} of ${items.length}`;
+  };
+
+  triggers.forEach((t, i) => {
+    if (!t.getAttribute('aria-label')) {
+      const alt = items[i].alt || `image ${i + 1}`;
+      t.setAttribute('aria-label', `View larger: ${alt}`);
+    }
+    t.addEventListener('click', () => { show(i); dialog.showModal(); });
+  });
+
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+  dialog.addEventListener('click', e => { if (e.target === dialog || e.target.classList.contains('lightbox-stage')) dialog.close(); });
+  dialog.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') show(index - 1);
     if (e.key === 'ArrowRight') show(index + 1);
   });
 }
 
+
 // --------------------------------------------------------------------------
-// 9. Publications Hub Filter & Search System
+// 10. Site search
+//     Opens with the Search button, "/" or Ctrl+K. On first use it reads
+//     the other pages of the site and indexes their headings, so it stays
+//     up to date by itself. Publications come from publications.js.
 // --------------------------------------------------------------------------
-function initPublicationsHub() {
-  const container = document.getElementById('publications-list');
-  const searchInput = document.getElementById('pub-search');
-  const typeBtns = document.querySelectorAll('.pub-type-btn');
-  const yearSelect = document.getElementById('pub-year-select');
-  const countBadge = document.getElementById('pub-count-badge');
+let searchIndex = null;
 
-  if (!container) return;
+function initSiteSearch() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'search-dialog';
+  dialog.setAttribute('aria-label', 'Search this site');
+  dialog.innerHTML = `
+    <label class="field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="visually-hidden">Search this site</span>
+      <input type="search" id="site-search-input" placeholder="Search pages, people, instruments, papers" autocomplete="off"
+             role="combobox" aria-expanded="true" aria-controls="site-search-results">
+      <kbd>Esc</kbd>
+    </label>
+    <div class="search-results" id="site-search-results" role="listbox" aria-label="Results"></div>
+    <div class="dialog-foot"><span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>`;
+  document.body.appendChild(dialog);
 
-  // A link may arrive pre-filtered, e.g. publications.html?type=journal
-  // or ?q=fire from the research themes and the home-page tiles.
-  const params = new URLSearchParams(window.location.search);
-  const wantedType = params.get('type');
-  const wantedQuery = (params.get('q') || '').toLowerCase().trim();
+  const input = dialog.querySelector('input');
+  const results = dialog.querySelector('.search-results');
+  let selected = -1;
 
-  let activeType = ['journal', 'conference', 'thesis'].includes(wantedType) ? wantedType : 'all';
-  let activeYear = 'all';
-  let searchQuery = wantedQuery;
+  const hits = () => Array.from(results.querySelectorAll('.search-hit'));
+  const select = i => {
+    const list = hits();
+    if (!list.length) return;
+    selected = (i + list.length) % list.length;
+    list.forEach((h, n) => h.setAttribute('aria-selected', String(n === selected)));
+    list[selected].scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', list[selected].id);
+  };
 
-  function filterAndRender() {
-    const filtered = PUBLICATIONS.filter(pub => {
-      const matchesType = activeType === 'all' || pub.type === activeType;
-      const matchesYear = activeYear === 'all' || pub.year.toString() === activeYear;
-      // authors is a list of names, so flatten it before matching; the other
-      // fields may be absent on conference abstracts, hence the || ''
-      const haystack = [
-        pub.title || '',
-        Array.isArray(pub.authors) ? pub.authors.join(' ') : (pub.authors || ''),
-        pub.journal || ''
-      ].join(' ').toLowerCase();
+  const run = () => {
+    const q = input.value.trim().toLowerCase();
+    selected = -1;
+    input.removeAttribute('aria-activedescendant');
 
-      const matchesSearch = searchQuery === '' || haystack.includes(searchQuery);
-
-      return matchesType && matchesYear && matchesSearch;
-    });
-
-    renderPublicationsList(container, filtered, searchQuery);
-    if (countBadge) {
-      countBadge.textContent = `${filtered.length} Items Listed`;
+    if (!q) {
+      results.innerHTML = `<p class="search-status">Type to search all ${SITE_PAGES.length} pages and ${PUBS.length} publications.</p>`;
+      return;
     }
-  }
+    if (!searchIndex) {
+      results.innerHTML = `<p class="search-status">Loading the search index&hellip;</p>`;
+      return;
+    }
 
-  // One delegated listener instead of an inline onclick per card
-  container.addEventListener('click', (e) => {
-    const btn = e.target.closest('.btn-copy');
-    if (!btn) return;
-    copyCitation(btn.dataset.citation || '', btn);
+    const terms = q.split(/\s+/).filter(Boolean);
+    const scored = searchIndex
+      .filter(e => terms.every(t => e.hay.includes(t)))
+      .map(e => ({ e, score: terms.every(t => e.title.toLowerCase().includes(t)) ? 0 : 1 }))
+      .sort((a, b) => a.score - b.score);
+
+    if (!scored.length) {
+      results.innerHTML = `<p class="search-status">Nothing found for &ldquo;${escapeHtml(input.value.trim())}&rdquo;. Try a shorter word.</p>`;
+      return;
+    }
+
+    const groups = {};
+    scored.forEach(({ e }) => { (groups[e.group] = groups[e.group] || []).push(e); });
+
+    let n = 0;
+    results.innerHTML = ['Pages', 'On the site', 'Publications'].filter(g => groups[g]).map(g =>
+      `<p class="search-group">${g}</p>` + groups[g].slice(0, 8).map(e => `
+        <a class="search-hit" id="hit-${n++}" role="option" aria-selected="false" href="${escapeHtml(e.url)}">
+          ${highlight(escapeHtml(e.title), q)}<small>${escapeHtml(e.context)}</small>
+        </a>`).join('')
+    ).join('');
+
+    if (searchIndex.partial) {
+      results.insertAdjacentHTML('beforeend',
+        `<p class="search-status">Only publications are searchable when the site is opened as a file. It searches everything once it is online.</p>`);
+    }
+  };
+
+  const open = () => {
+    if (!dialog.open) dialog.showModal();
+    input.select();
+    run();
+    if (!searchIndex) buildSearchIndex().then(index => { searchIndex = index; run(); });
+  };
+
+  document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', open));
+  input.addEventListener('input', run);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); select(selected + 1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); select(selected - 1); }
+    if (e.key === 'Enter') {
+      const list = hits();
+      const target = list[selected >= 0 ? selected : 0];
+      if (target) { e.preventDefault(); location.href = target.href; dialog.close(); }
+    }
   });
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  results.addEventListener('click', e => { if (e.target.closest('.search-hit')) dialog.close(); });
 
-  typeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      typeBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeType = btn.getAttribute('data-type');
-      filterAndRender();
-    });
+  window.openSiteSearch = open;
+}
+
+function buildSearchIndex() {
+  const entries = [];
+  const add = (group, title, url, context) => {
+    title = (title || '').replace(/\s+/g, ' ').trim();
+    context = (context || '').replace(/\s+/g, ' ').trim();
+    if (!title) return;
+    entries.push({ group, title, url, context, hay: `${title} ${context}`.toLowerCase() });
+  };
+
+  SITE_PAGES.forEach(p => add('Pages', p.title, p.url, ''));
+
+  PUBS.forEach(p => add('Publications', p.title,
+    `publications.html?q=${encodeURIComponent(p.title.slice(0, 60))}`,
+    `${p.year} · ${p.journal || ''} · ${(p.authors || []).join(', ')}`));
+
+  const parser = new DOMParser();
+  const pages = SITE_PAGES.map(page =>
+    fetch(page.url)
+      .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then(html => {
+        const doc = parser.parseFromString(html, 'text/html');
+        const main = doc.querySelector('main');
+        if (!main) return;
+        main.querySelectorAll('h2, h3, .instrument-name, summary').forEach(el => {
+          if (el.closest('[aria-hidden="true"]')) return;
+          const anchor = el.id ? el : el.closest('[id]');
+          const url = page.url + (anchor && anchor.id !== 'main' ? `#${anchor.id}` : '');
+          const box = el.closest('article, tr, details, section');
+          let text = '';
+          if (box) {
+            // Put a space after each element so words from neighbouring
+            // tags ("2026" and "Publication") do not run together
+            const copy = box.cloneNode(true);
+            copy.querySelectorAll('*').forEach(child => child.append(' '));
+            text = copy.textContent.replace(el.textContent, '');
+          }
+          const context = page.title + ' · ' + text.replace(/\s+/g, ' ').trim().slice(0, 140);
+          add('On the site', el.textContent, url, context);
+        });
+      })
+  );
+
+  return Promise.allSettled(pages).then(outcomes => {
+    if (outcomes.every(o => o.status === 'rejected')) entries.partial = true;
+    return entries;
   });
-
-  if (yearSelect) {
-    yearSelect.addEventListener('change', (e) => {
-      activeYear = e.target.value;
-      filterAndRender();
-    });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      filterAndRender();
-    });
-  }
-
-  // Reflect an incoming ?q= / ?type= in the controls, so a filtered view
-  // does not look like the full list with results mysteriously missing.
-  if (searchInput && searchQuery) searchInput.value = params.get('q');
-  typeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-type') === activeType));
-
-  filterAndRender();
 }
 
-function renderPublicationsList(container, items, query) {
-  if (items.length === 0) {
-    container.innerHTML = `
-      <div class="pub-empty">
-        <p>No publications match your search. Try a different keyword, year, or type.</p>
-      </div>
-    `;
-    return;
-  }
-
-  const mark = (value) => highlight(escapeHtml(value), query);
-
-  const LABEL = { journal: 'Journal Article', conference: 'Conference', thesis: 'Thesis' };
-
-  container.innerHTML = items.map((item, i) => `
-    <article class="pub-card" id="pub-${item.id}">
-
-      <div class="pub-main">
-        <div class="pub-card-header">
-          <span class="pub-badge">${LABEL[item.type] || 'Publication'}</span>
-          <span class="pub-year">${item.year || ''}</span>
-        </div>
-
-        <div class="pub-text">
-          ${renderAuthors(item.authors, query)}${item.year ? `(${item.year}). ` : ''}
-          &ldquo;${mark(item.title)}&rdquo;.
-          ${item.journal ? `<em>${mark(item.journal)}</em>` : ''}${item.details ? `, ${escapeHtml(item.details)}` : ''}.
-        </div>
-
-        <div class="pub-card-footer">
-          <button class="btn-copy" type="button" data-citation="${escapeHtml(buildCitation(item))}">
-            <i class="fa-regular fa-copy"></i> Copy Citation
-          </button>
-          ${item.doi ? `
-          <a href="https://doi.org/${escapeHtml(item.doi)}" target="_blank" rel="noopener" class="btn-pdf-request">
-            <i class="fa-solid fa-up-right-from-square"></i> View Article
-          </a>` : ''}
-          <a href="contact.html?paper=${encodeURIComponent(item.title)}#request-pdf" class="btn-pdf-request">
-            <i class="fa-solid fa-file-pdf"></i> Request PDF
-          </a>
-        </div>
-      </div>
-
-      ${renderCover(item)}
-    </article>
-  `).join('');
-
-  // A cover image that 404s removes itself, revealing the typographic card beneath
-  container.querySelectorAll('.pub-cover img').forEach(img => {
-    img.addEventListener('error', () => img.remove());
-  });
-
-  // Animate the cards in as they are scrolled to, like the rest of the site
-  if (REVEAL.observe && !PREFERS_REDUCED_MOTION) {
-    container.querySelectorAll('.pub-card').forEach(card => {
-      card.setAttribute('data-reveal', 'left');
-      REVEAL.observe(card);
-    });
-  }
-}
-
-/**
- * Cover slot shown to the right of each entry.
- * Drop a JPG into assets/covers/ named after the journal slug (see README)
- * and it appears automatically; until then the journal name is set as a card.
- */
-function renderCover(item) {
-  if (!item.journal) return '<div class="pub-cover" aria-hidden="true"></div>';
-
-  return `
-      <div class="pub-cover" aria-hidden="true">
-        <span class="pub-cover-fallback">${escapeHtml(item.journal)}</span>
-        ${item.cover ? `<img src="${escapeHtml(item.cover)}" alt="" loading="lazy">` : ''}
-      </div>`;
-}
-
-/**
- * Author list.
- * Names are stored as "Surname, Initials", so a comma already sits inside
- * every name. Separating the authors with commas as well makes "Jha, D.K."
- * read as two people - a real problem on papers carrying both Jha, D.K. and
- * Jha, G. Semicolons between authors remove the ambiguity, and members of
- * the group are picked out in the accent colour.
- */
-function renderAuthors(authors, query) {
-  const list = Array.isArray(authors) ? authors : (authors ? [authors] : []);
-  if (!list.length) return '';
-
-  const html = list.map(name => {
-    const marked = highlight(escapeHtml(name), query);
-    return isGroupMember(name)
-      ? `<span class="pub-author-group">${marked}</span>`
-      : marked;
-  }).join('; ');
-
-  return `<span class="pub-authors">${html}</span> `;
-}
-
-/** True for names belonging to BASIL, so they stand out in a long author list. */
-function isGroupMember(name) {
-  return GROUP_AUTHORS.some(g => name.toLowerCase().startsWith(g.toLowerCase()));
-}
-
-/** Plain-text citation used by the Copy button. */
-function buildCitation(item) {
-  const bits = [];
-  const authors = Array.isArray(item.authors) ? item.authors.join('; ') : item.authors;
-  if (authors) bits.push(authors);
-  if (item.year) bits.push(`(${item.year}).`);
-  bits.push(`${item.title}.`);
-  if (item.journal) bits.push(item.journal + (item.details ? ` ${item.details}` : '') + '.');
-  if (item.doi) bits.push(`https://doi.org/${item.doi}`);
-  return bits.join(' ');
-}
 
 // --------------------------------------------------------------------------
-// 10. PDF requests arriving from the Publications page
-//     The "Request PDF" button links to contact.html?paper=<title>#request-pdf.
-//     Here we name the paper on the contact card and put its title into the
-//     subject line of both email addresses, so the visitor only has to click.
+// 11. Keyboard shortcuts
 // --------------------------------------------------------------------------
-function initPdfRequest() {
-  const note = document.getElementById('pdf-request-note');
-  if (!note) return;
+function initShortcuts() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'shortcuts-dialog';
+  dialog.setAttribute('aria-labelledby', 'shortcuts-title');
+  dialog.innerHTML = `
+    <div class="dialog-head">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button class="icon-btn" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="shortcut-list">
+      <div><span>Search the site</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd></span></div>
+      <div><span>Switch light or dark theme</span><kbd>T</kbd></div>
+      <div><span>Back to the top</span><kbd>Home</kbd></div>
+      <div><span>Show this list</span><kbd>?</kbd></div>
+      <div><span>Close a window or menu</span><kbd>Esc</kbd></div>
+    </div>`;
+  document.body.appendChild(dialog);
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
-  const paper = new URLSearchParams(window.location.search).get('paper');
-  if (!paper) return;
+  const showHelp = () => { if (!dialog.open) dialog.showModal(); };
+  document.querySelectorAll('[data-open-shortcuts]').forEach(b => b.addEventListener('click', showHelp));
 
-  const title = paper.trim().slice(0, 300);
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (window.openSiteSearch) window.openSiteSearch();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target) || document.querySelector('dialog[open]')) return;
 
-  note.innerHTML =
-    `<i class="fa-solid fa-file-pdf"></i> You asked for a PDF of ` +
-    `&ldquo;<strong>${escapeHtml(title)}</strong>&rdquo;. ` +
-    `The subject line is filled in for you &mdash; just pick an address above.`;
-  note.hidden = false;
-
-  const subject = encodeURIComponent(`PDF Request: ${title}`);
-  document.querySelectorAll('.contact-mail').forEach(link => {
-    const address = link.getAttribute('href').split('?')[0];
-    link.setAttribute('href', `${address}?subject=${subject}`);
+    if (e.key === '/') { e.preventDefault(); if (window.openSiteSearch) window.openSiteSearch(); }
+    else if (e.key === '?') { e.preventDefault(); showHelp(); }
+    else if (e.key === 't' || e.key === 'T') { toggleTheme(); }
   });
-
-  // The browser has already jumped to #request-pdf; flash it so the visitor
-  // sees which part of the page answers the button they pressed.
-  const target = document.getElementById('request-pdf');
-  if (target && !PREFERS_REDUCED_MOTION) {
-    target.classList.add('is-flagged');
-    setTimeout(() => target.classList.remove('is-flagged'), 2600);
-  }
 }
 
+
 // --------------------------------------------------------------------------
-// 11. Visitor counter (footer)
-//     Two sources, tried in order, because each fails in a different way:
-//
-//     GoatCounter is the accurate number - it is the same tally as the
-//     private dashboard at basilrg.goatcounter.com - but its domain is on
-//     the standard tracker blocklists, so readers running uBlock, Brave
-//     shields or a filtering DNS never reach it.
-//
-//     counterapi.dev is reachable for those readers, but it is a free
-//     service that intermittently answers 400 when its database runs out of
-//     connections, so it cannot be trusted on its own.
-//
-//     Whichever answers first is shown. A reader with a blocker may
-//     therefore see a different figure from everyone else; that is the
-//     price of the counter appearing at all.
+// 12. Share and copy buttons
+//     <button data-copy="text">  copies the text
+//     <button data-share>        opens the phone's share sheet, or copies
+//                                the page address where there is none
+// --------------------------------------------------------------------------
+function initShareAndCopy() {
+  document.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      copyText(copyBtn.dataset.copy, copyBtn.dataset.copyMessage || 'Copied to clipboard');
+      return;
+    }
+    const shareBtn = e.target.closest('[data-share]');
+    if (shareBtn) {
+      const data = { title: document.title, url: location.href.split('#')[0] };
+      if (navigator.share) {
+        navigator.share(data).catch(() => { /* closed by the visitor */ });
+      } else {
+        copyText(data.url, 'Link to this page copied');
+      }
+    }
+  });
+}
+
+
+// --------------------------------------------------------------------------
+// 13. Visitor counter (footer)
+//     Two sources, tried in order. GoatCounter is the accurate number (the
+//     same as the dashboard at basilrg.goatcounter.com) but ad blockers
+//     stop it; counterapi.dev gets past most blockers but is less
+//     reliable. Whichever answers first is shown; if neither does, the
+//     counter stays hidden rather than showing a broken number.
 // --------------------------------------------------------------------------
 const COUNTER_SOURCES = [
   {
     url: 'https://basilrg.goatcounter.com/counter/TOTAL.json',
-    // GoatCounter returns strings, already grouped: {"count_unique":"1,234"}
     read: data => data.count_unique || data.count,
     noun: 'visitor'
   },
@@ -645,60 +913,21 @@ const COUNTER_SOURCES = [
 
 function initVisitorCount() {
   const el = document.getElementById('visitor-count');
-  if (!el) return;
+  if (!el || location.protocol === 'file:') return;
 
-  const attempt = (index) => {
-    if (index >= COUNTER_SOURCES.length) {
-      console.warn('BASIL: visitor count unavailable - every source failed.');
-      return;
-    }
-
-    const source = COUNTER_SOURCES[index];
-
+  const attempt = i => {
+    if (i >= COUNTER_SOURCES.length) return;
+    const source = COUNTER_SOURCES[i];
     fetch(source.url, { cache: 'no-store' })
-      .then(response => (response.ok ? response.json() : Promise.reject('HTTP ' + response.status)))
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(data => {
         const value = source.read(data);
-        if (!value) return Promise.reject('no count in response');
-
+        if (!value) return Promise.reject('no count');
         const plural = String(value).replace(/[^0-9]/g, '') === '1' ? '' : 's';
-        el.innerHTML = `<i class="fa-regular fa-eye"></i> ${value} ${source.noun}${plural}`;
+        el.innerHTML = `<i class="fa-regular fa-eye" aria-hidden="true"></i> ${escapeHtml(value)} ${source.noun}${plural}`;
         el.hidden = false;
       })
-      .catch(err => {
-        console.warn('BASIL: ' + source.url + ' failed (' + err + '), trying next source.');
-        attempt(index + 1);
-      });
+      .catch(() => attempt(i + 1));
   };
-
   attempt(0);
-}
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-// Wraps the active search term so matches stand out in the results
-function highlight(escapedText, query) {
-  if (!query) return escapedText;
-  const safe = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return escapedText.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
-}
-
-function copyCitation(text, buttonEl) {
-  if (!navigator.clipboard) return;
-
-  navigator.clipboard.writeText(text).then(() => {
-    const originalText = buttonEl.innerHTML;
-    buttonEl.classList.add('copied');
-    buttonEl.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-    setTimeout(() => {
-      buttonEl.classList.remove('copied');
-      buttonEl.innerHTML = originalText;
-    }, 2000);
-  });
 }

@@ -4,330 +4,410 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Achievements - research highlights, then press coverage
+  PAGE: News, the Geoarchaeology course, and press coverage
 
   HOW TO EDIT THIS PAGE
   ---------------------
   * Everything a visitor reads lives between <main> and </main> below.
-  * The header/nav and footer are repeated on every page. If you change them,
-    change them in ALL .html files (see README.md -> "Editing the navigation").
-  * Styling lives in assets/css/style.css - colours are set once at the top.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
   * Publications are DATA, not markup: edit assets/js/publications.js.
-  * See README.md in the project root for step-by-step instructions.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Achievements | BASIL | IIT (ISM) Dhanbad</title>
+  <title>News &amp; Achievements | BASIL, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="News from BASIL: PhD openings, a Science paper on ancient Amazonian bread, the first Geoarchaeology course at an IIT, and press coverage.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/achievements.html">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="Research highlights and article summaries from BASIL.">
-  <meta name="keywords" content="BASIL, Biogeochemical Geoarchaeology Research Group, Deepak Kumar Jha, geoarchaeology, leaf wax biomarkers, n-alkanes, stable isotopes, Quaternary climate, IIT ISM Dhanbad, fire ecology, Belan Valley">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="Achievements | BASIL | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="Research highlights and article summaries from BASIL.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="News &amp; Achievements | BASIL">
+  <meta property="og:description" content="News from BASIL: PhD openings, a Science paper on ancient Amazonian bread, the first Geoarchaeology course at an IIT, and press coverage.">
+  <meta property="og:url" content="https://basil-research-group.github.io/achievements.html">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="research.html" class="nav-link">Research &amp; Projects</a></li>
           <li><a href="team.html" class="nav-link">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
           <li><a href="facilities.html" class="nav-link">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link active">Achievements</a></li>
+          <li><a href="achievements.html" class="nav-link" aria-current="page">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-
-
-    <!-- ==== NEWS & MEDIA ==============================================
-         Press coverage of the group's papers. To add an item, copy one
-         <li> block, change the outlet name, the link and the date.
-         Group them under the paper they report on.
-         ============================================================== -->
-    <section class="news-media-section" id="media">
+  <main id="main" tabindex="-1">
+    <header class="page-head">
       <div class="container">
-        <div class="section-header center" data-reveal="left">
-          <span class="section-kicker">In the Press</span>
-          <h2 class="section-title">News &amp; Media</h2>
-          <p class="section-desc">Coverage of our published research in the national and international press.</p>
-        </div>
+        <p class="eyebrow">Group updates</p>
+        <h1 class="page-title">News &amp; Achievements</h1>
+        <p class="page-lead">Openings, recognitions and coverage of our research in the press.</p>
+        <nav class="toc" aria-label="On this page"><span class="toc-label">On this page:</span><ul><li><a href="#news">News</a></li><li><a href="#course">Geoarchaeology course</a></li><li><a href="#press">In the press</a></li></ul></nav>
+      </div>
+    </header>
 
-        <div class="media-groups">
+    <!-- ==== NEWS ===========================================================
+         Newest first. To add an item, copy a whole <article class="news-item">
+         block. Give it an id so the ticker on the home page can link to it.
+         ================================================================== -->
+    <section class="section" id="news">
+      <div class="container">
+        <h2 class="visually-hidden">News</h2>
+        <div class="news-list">
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Controlled use of fire in the Indian Middle Palaeolithic</h3>
-            <p class="media-source">Jha, Samrat &amp; Sanyal (2021) &middot; <em>Palaeogeography, Palaeoclimatology, Palaeoecology</em></p>
-            <ul class="media-list">
-              <li><a href="https://timesofindia.indiatimes.com/india/new-evidence-pushes-back-by-30000-years-first-use-of-fire-in-india/articleshow/79521759.cms" target="_blank" rel="noopener">The Times of India <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item news-item--open" id="news-phd">
+            <p class="news-when"><b>Open now</b>PhD admissions</p>
+            <div class="news-body">
+              <h3>Open PhD positions</h3>
+              <p>We have a few open PhD positions in the group, funded by IIT (ISM) Dhanbad. We also welcome applicants who hold their own JRF fellowship. If your research ideas match Quaternary climate, biomarkers, or geoarchaeology, please get in touch via email.</p>
+              <p><a class="text-link" href="mailto:deepak.geo@outlook.com?subject=PhD%20application%20enquiry">deepak.geo@outlook.com <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
           </article>
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Interview: geologist, biogeochemist, geoarchaeologist</h3>
-            <p class="media-source">Deepak Kumar Jha (2021) &middot; <em>Time Scavengers</em></p>
-            <ul class="media-list">
-              <li><a href="https://timescavengers.org/2021/05/31/deepak-kumar-jha-geologist-biogeochemist-geoarchaeologist/" target="_blank" rel="noopener">Read the interview <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item" id="news-science">
+            <p class="news-when"><b>December 2026</b>Publication</p>
+            <div class="news-body">
+              <h3>Ancient bread technology in the Amazon, published in <i>Science</i></h3>
+              <p>Dr. Deepak Kumar Jha co-authored a study in <i>Science</i> that documents bread production in the Amazon rainforest dating back at least 750 years. Known locally as <i lang="pt">p&atilde;es-de-&iacute;ndio</i>, the breads were buried for storage and fermentation. The international team combined radiocarbon dating with analyses of starch grains, lipid residues and microscopic structures, and identified tubers including manioc, sweet potato and yam, as well as maize, pepper and palms.</p>
+              <p><a class="text-link" href="https://doi.org/10.1126/science.aee9865" target="_blank" rel="noopener">Read the paper <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a> &nbsp; <a class="text-link" href="#press-science-links">Press coverage <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
           </article>
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Ancient Egyptian mummification balms from the Valley of the Kings</h3>
-            <p class="media-source">Huber, Hammann, Loeben, Jha <i>et al.</i> (2023) &middot; <em>Scientific Reports</em></p>
-            <ul class="media-list">
-              <li><a href="https://www.theguardian.com/science/2023/aug/31/scent-of-eternity-scientists-recreate-balms-used-in-ancient-egyptian-mummy" target="_blank" rel="noopener">The Guardian <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.nature.com/articles/d44151-023-00014-2" target="_blank" rel="noopener">Nature &mdash; research highlight <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.sciencefocus.com/news/scent-of-eternity-mummification-museum" target="_blank" rel="noopener">BBC Science Focus <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://barbara-huber.com/media-press/" target="_blank" rel="noopener">Full press list from the lead author <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item" id="news-course">
+            <p class="news-when"><b>November 2025</b>Teaching</p>
+            <div class="news-body">
+              <h3>First IIT in India to offer Geoarchaeology</h3>
+              <p>IIT (ISM) Dhanbad now offers an open elective in Geoarchaeology, conceptualised by Dr. Deepak Kumar Jha.</p>
+              <p><a class="text-link" href="#course">About the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
           </article>
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Late Cretaceous titanosaur egg clutches, lower Narmada valley</h3>
-            <p class="media-source">Dhiman <i>et al.</i> (2023) &middot; <em>PLOS ONE</em></p>
-            <ul class="media-list">
-              <li><a href="https://www.hindustantimes.com/india-news/rare-dinosaur-fossil-discovery-in-central-india-101674153867179.html" target="_blank" rel="noopener">Hindustan Times <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.telegraphindia.com/india/titanosaur-eggs-in-central-india-tell-a-tale/cid/1910738" target="_blank" rel="noopener">The Telegraph (India) <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.sciencetimes.com/articles/41927/20230119/250-fossilized-titanosaur-eggs-found-india-suggest-dinosaur-nested-modern.htm" target="_blank" rel="noopener">Science Times <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item" id="news-grant">
+            <p class="news-when"><b>Funding</b>Research grant</p>
+            <div class="news-body">
+              <h3>ANRF PMECRG research grant received</h3>
+              <p>The group received funding to establish laboratory infrastructure, with the setup of a GC-MS currently under way.</p>
+            </div>
           </article>
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Life-sized camel engravings on the southern edge of the Nefud Desert</h3>
-            <p class="media-source">Guagnin <i>et al.</i>, incl. Jha (2023) &middot; <em>Archaeological Research in Asia</em></p>
-            <ul class="media-list">
-              <li><a href="https://phys.org/news/2023-10-life-size-images-extinct-camel-species.html" target="_blank" rel="noopener">Phys.org <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.iflscience.com/amazing-life-sized-camel-rock-carvings-discovered-in-saudi-arabia-but-who-carved-them-70944" target="_blank" rel="noopener">IFLScience <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.sciencetimes.com/articles/46277/20230929/life-size-carvings-camels-saudi-arabia-sahout-nafud-desert.htm" target="_blank" rel="noopener">Science Times <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item" id="news-editor">
+            <p class="news-when"><b>Editorial</b>Recognition</p>
+            <div class="news-body">
+              <h3>Associate Editor of <i>Geoarchaeology</i></h3>
+              <p>Dr. Jha joined the editorial board of <i>Geoarchaeology</i> as Associate Editor, and the editorial board of <i>Discover Geoscience</i>.</p>
+            </div>
           </article>
 
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Arid, mosaic environments during the Plio-Pleistocene transition and early hominin dispersals in northern Africa</h3>
-            <p class="media-source">Ram&iacute;rez-Pedraza <i>et al.</i>, incl. Jha (2024) &middot; <em>Nature Communications</em></p>
-            <ul class="media-list">
-              <li><a href="https://phys.org/news/2024-10-geologists-reconstruct-ecosystems-northern-africa.html" target="_blank" rel="noopener">Phys.org <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.cenieh.es/en/press/news/ecosystems-northern-africa-where-first-hominins-arrived-are-reconstructed" target="_blank" rel="noopener">CENIEH &mdash; press release <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.aljazeera.net/science/2024/10/14/%D8%A7%D9%84%D8%AC%D9%86%D8%B3-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A-%D9%88%D8%AC%D8%AF-%D8%A8%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1" target="_blank" rel="noopener">Al Jazeera <span lang="ar">(&#1593;&#1585;&#1576;&#1610;)</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://www.nature.com/articles/s41467-024-52672-0/metrics" target="_blank" rel="noopener">All coverage &amp; metrics <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
-          </article>
-
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Middle Palaeolithic occupation of the Saurashtra Peninsula</h3>
-            <p class="media-source">Jha, Sinha, Jha &amp; Ajithprasad (2024) &middot; <em>Quaternary Environments and Humans</em></p>
-            <ul class="media-list">
-              <li><a href="https://www.thehindu.com/sci-tech/science/saurashtra-fossils-coastal-dispersion-middle-palaeolithic-migration/article68968322.ece" target="_blank" rel="noopener">The Hindu <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
-          </article>
-
-          <article class="media-group" data-reveal="left">
-            <h3 class="media-paper">Regional surface warming after the Toba volcanic super-eruption, Jwalapuram</h3>
-            <p class="media-source">Jha, G. <i>et al.</i>, incl. Jha, D.K. (2025) &middot; <em>PNAS Nexus</em></p>
-            <ul class="media-list">
-              <li><a href="https://naked-science.ru/article/climate/oprovergnuta-gipoteza-o-v" target="_blank" rel="noopener">Naked Science <span lang="ru">(&#1088;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;)</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://dailygeekshow.com/eruption-volcan-toba-climat/" target="_blank" rel="noopener">Daily Geek Show <span lang="fr">(fran&ccedil;ais)</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-              <li><a href="https://oxfordjournals.altmetric.com/details/175935978/news" target="_blank" rel="noopener">All coverage &amp; metrics <i class="fa-solid fa-arrow-up-right-from-square"></i></a></li>
-            </ul>
+          <article class="news-item" id="news-rain-gauge">
+            <p class="news-when"><b>Facility</b>Fieldwork</p>
+            <div class="news-body">
+              <h3>Rain gauge station installed</h3>
+              <p>The group now hosts a rain gauge station on campus to monitor monsoon variability.</p>
+              <p><a class="text-link" href="facilities.html#rain-gauge">See the facility <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
           </article>
 
         </div>
       </div>
     </section>
 
-    <!-- ==== FEATURED: Geoarchaeology course launch ====================
-         The poster and the Venn diagram are the group's own artwork.
-         ============================================================== -->
-    <section class="feature-section" id="geoarchaeology-course">
+    <!-- ==== GEOARCHAEOLOGY COURSE ========================================== -->
+    <section class="section section--alt" id="course">
       <div class="container">
-        <div class="section-header center" data-reveal="left">
-          <span class="section-kicker">November 2025</span>
-          <h2 class="section-title">First IIT in India to Offer Geoarchaeology</h2>
-          <p class="section-desc">IIT (ISM) Dhanbad has become the first Indian Institute of Technology to offer an open elective in Geoarchaeology. Conceptualised by Dr. Deepak Kumar Jha, the course runs from the winter semester and is open to undergraduate, postgraduate and PhD students across disciplines.</p>
-        </div>
-
-        <div class="feature-grid" data-reveal="left">
-          <figure class="feature-figure">
-            <img src="assets/images/news_geoarch_poster.jpg"
-                 alt="Course poster: IIT (ISM) Dhanbad introduces an open elective course in Geoarchaeology" loading="lazy">
+        <div class="split">
+          <div class="section-head">
+            <p class="eyebrow">November 2025</p>
+            <h2>First IIT in India to offer Geoarchaeology</h2>
+            <p class="section-lead">IIT (ISM) Dhanbad has become the first Indian Institute of Technology to offer an open elective in Geoarchaeology. Conceptualised by Dr. Deepak Kumar Jha, the course runs from the winter semester and is open to undergraduate, postgraduate and PhD students across disciplines.</p>
+          </div>
+          <figure class="course-figure">
+            <img src="assets/images/news_geoarch_poster.jpg" loading="lazy"
+                 alt="Course poster: IIT (ISM) Dhanbad introduces an open elective course in Geoarchaeology">
           </figure>
         </div>
 
-        <!-- ---- PRESS COVERAGE ------------------------------------------
-             Clicking a card opens the clipping full size in the viewer.
-             To add one, copy a whole .press-card block below.
-             ------------------------------------------------------------ -->
-        <h3 class="press-heading" data-reveal="left">Press Coverage</h3>
-
+        <!-- Clicking a clipping opens it full size. To add one, copy a whole
+             <button class="press-card"> block. -->
+        <h3 class="press-head">Press coverage of the course</h3>
         <div class="press-grid">
-
-          <div class="press-card" data-reveal="pop">
+          <button class="press-card" type="button" data-lightbox="assets/images/press_times_of_india.jpg">
             <img src="assets/images/press_times_of_india.jpg" alt="The Times of India report on the course launch" loading="lazy">
             <span class="press-outlet">The Times of India</span>
             <span class="press-date">5 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_toi_print.jpg">
             <img src="assets/images/press_toi_print.jpg" alt="Times of India print edition clipping" loading="lazy">
-            <span class="press-outlet">The Times of India &mdash; print</span>
+            <span class="press-outlet">The Times of India (print)</span>
             <span class="press-date">5 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_pioneer.jpg">
             <img src="assets/images/press_pioneer.jpg" alt="The Pioneer print edition clipping" loading="lazy">
             <span class="press-outlet">The Pioneer, Ranchi</span>
             <span class="press-date">5 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_dainik_bhaskar.jpg">
             <img src="assets/images/press_dainik_bhaskar.jpg" alt="Dainik Bhaskar print edition clipping" loading="lazy">
             <span class="press-outlet">Dainik Bhaskar</span>
             <span class="press-date">5 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_edexlive.jpg">
             <img src="assets/images/press_edexlive.jpg" alt="EdexLive report on the course launch" loading="lazy">
             <span class="press-outlet">EdexLive</span>
             <span class="press-date">6 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_jharkhand_story.jpg">
             <img src="assets/images/press_jharkhand_story.jpg" alt="The Jharkhand Story report on the course launch" loading="lazy">
             <span class="press-outlet">The Jharkhand Story</span>
             <span class="press-date">4 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_news11_bharat.jpg">
             <img src="assets/images/press_news11_bharat.jpg" alt="News11 Bharat report on the course launch" loading="lazy">
             <span class="press-outlet">News11 Bharat</span>
             <span class="press-date">4 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_town_post.jpg">
             <img src="assets/images/press_town_post.jpg" alt="Town Post report on the course launch" loading="lazy">
             <span class="press-outlet">Town Post</span>
             <span class="press-date">6 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_the_researchers.jpg">
             <img src="assets/images/press_the_researchers.jpg" alt="The Researchers feature on the course launch" loading="lazy">
             <span class="press-outlet">The Researchers</span>
             <span class="press-date">4 November 2025</span>
-          </div>
-
-          <div class="press-card" data-reveal="pop">
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_feature_spread.jpg">
             <img src="assets/images/press_feature_spread.jpg" alt="Newspaper feature spread on the course launch" loading="lazy">
             <span class="press-outlet">Feature spread</span>
             <span class="press-date">November 2025</span>
-          </div>
-
+          </button>
         </div>
       </div>
     </section>
 
+    <!-- ==== IN THE PRESS ===================================================
+         Coverage of our papers, newest first. To add one, copy a whole
+         <article class="media-item"> block.
+         ================================================================== -->
+    <section class="section" id="press">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">In the press</p>
+          <h2>Our research in the media</h2>
+          <p class="section-lead">Coverage of our published research in the national and international press.</p>
+        </div>
+        <div class="media-list">
+          <article class="media-item" id="press-science-links">
+            <p class="media-year">2026</p>
+            <div>
+              <h3>Ancient Indigenous breads in the Amazon</h3>
+              <p class="media-source">Furquim, Brand&atilde;o, Jha <i>et al.</i> (2026) &middot; <i>Science</i></p>
+              <p class="media-links"><a href="https://nachrichten.idw-online.de/2026/12/10/ancient-bread-technology-identified-in-the-amazon-rainforest" target="_blank" rel="noopener">Max Planck Institute of Geoanthropology press release (idw)</a> <a href="https://www.uniindia.com/east-india/science-jharkhand-amazon-research/278123" target="_blank" rel="noopener">UNI India</a> <a href="https://factnfind.com/news/amejan-men-prachin-khady-takanik-ki-khoj-men-iit-ism-ke-pro-dipak-kumar-jha-ka" target="_blank" rel="noopener">FactNFind <span lang="hi">(&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;)</span></a> <a href="#press-science">Print clippings below <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2025</p>
+            <div>
+              <h3>Regional surface warming after the Toba volcanic super-eruption, Jwalapuram</h3>
+              <p class="media-source">Jha, G. <i>et al.</i>, incl. Jha, D.K. (2025) &middot; <i>PNAS Nexus</i></p>
+              <p class="media-links"><a href="https://naked-science.ru/article/climate/oprovergnuta-gipoteza-o-v" target="_blank" rel="noopener">Naked Science <span lang="ru">(&#1088;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;)</span></a> <a href="https://dailygeekshow.com/eruption-volcan-toba-climat/" target="_blank" rel="noopener">Daily Geek Show <span lang="fr">(fran&ccedil;ais)</span></a> <a href="https://oxfordjournals.altmetric.com/details/175935978/news" target="_blank" rel="noopener">All coverage and metrics</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2024</p>
+            <div>
+              <h3>Middle Palaeolithic occupation of the Saurashtra Peninsula</h3>
+              <p class="media-source">Jha, Sinha, Jha &amp; Ajithprasad (2024) &middot; <i>Quaternary Environments and Humans</i></p>
+              <p class="media-links"><a href="https://www.thehindu.com/sci-tech/science/saurashtra-fossils-coastal-dispersion-middle-palaeolithic-migration/article68968322.ece" target="_blank" rel="noopener">The Hindu</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2024</p>
+            <div>
+              <h3>Arid, mosaic environments during the Plio-Pleistocene transition and early hominin dispersals in northern Africa</h3>
+              <p class="media-source">Ram&iacute;rez-Pedraza <i>et al.</i>, incl. Jha (2024) &middot; <i>Nature Communications</i></p>
+              <p class="media-links"><a href="https://phys.org/news/2024-10-geologists-reconstruct-ecosystems-northern-africa.html" target="_blank" rel="noopener">Phys.org</a> <a href="https://www.cenieh.es/en/press/news/ecosystems-northern-africa-where-first-hominins-arrived-are-reconstructed" target="_blank" rel="noopener">CENIEH press release</a> <a href="https://www.aljazeera.net/science/2024/10/14/%D8%A7%D9%84%D8%AC%D9%86%D8%B3-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A-%D9%88%D8%AC%D8%AF-%D8%A8%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1" target="_blank" rel="noopener">Al Jazeera <span lang="ar">(&#1593;&#1585;&#1576;&#1610;)</span></a> <a href="https://www.nature.com/articles/s41467-024-52672-0/metrics" target="_blank" rel="noopener">All coverage and metrics</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2023</p>
+            <div>
+              <h3>Life-sized camel engravings on the southern edge of the Nefud Desert</h3>
+              <p class="media-source">Guagnin <i>et al.</i>, incl. Jha (2023) &middot; <i>Archaeological Research in Asia</i></p>
+              <p class="media-links"><a href="https://phys.org/news/2023-10-life-size-images-extinct-camel-species.html" target="_blank" rel="noopener">Phys.org</a> <a href="https://www.iflscience.com/amazing-life-sized-camel-rock-carvings-discovered-in-saudi-arabia-but-who-carved-them-70944" target="_blank" rel="noopener">IFLScience</a> <a href="https://www.sciencetimes.com/articles/46277/20230929/life-size-carvings-camels-saudi-arabia-sahout-nafud-desert.htm" target="_blank" rel="noopener">Science Times</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2023</p>
+            <div>
+              <h3>Late Cretaceous titanosaur egg clutches, lower Narmada valley</h3>
+              <p class="media-source">Dhiman <i>et al.</i> (2023) &middot; <i>PLOS ONE</i></p>
+              <p class="media-links"><a href="https://www.hindustantimes.com/india-news/rare-dinosaur-fossil-discovery-in-central-india-101674153867179.html" target="_blank" rel="noopener">Hindustan Times</a> <a href="https://www.telegraphindia.com/india/titanosaur-eggs-in-central-india-tell-a-tale/cid/1910738" target="_blank" rel="noopener">The Telegraph (India)</a> <a href="https://www.sciencetimes.com/articles/41927/20230119/250-fossilized-titanosaur-eggs-found-india-suggest-dinosaur-nested-modern.htm" target="_blank" rel="noopener">Science Times</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2023</p>
+            <div>
+              <h3>Ancient Egyptian mummification balms from the Valley of the Kings</h3>
+              <p class="media-source">Huber, Hammann, Loeben, Jha <i>et al.</i> (2023) &middot; <i>Scientific Reports</i></p>
+              <p class="media-links"><a href="https://www.theguardian.com/science/2023/aug/31/scent-of-eternity-scientists-recreate-balms-used-in-ancient-egyptian-mummy" target="_blank" rel="noopener">The Guardian</a> <a href="https://www.nature.com/articles/d44151-023-00014-2" target="_blank" rel="noopener">Nature research highlight</a> <a href="https://www.sciencefocus.com/news/scent-of-eternity-mummification-museum" target="_blank" rel="noopener">BBC Science Focus</a> <a href="https://barbara-huber.com/media-press/" target="_blank" rel="noopener">Full press list from the lead author</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2021</p>
+            <div>
+              <h3>Interview: geologist, biogeochemist, geoarchaeologist</h3>
+              <p class="media-source">Deepak Kumar Jha (2021) &middot; <i>Time Scavengers</i></p>
+              <p class="media-links"><a href="https://timescavengers.org/2021/05/31/deepak-kumar-jha-geologist-biogeochemist-geoarchaeologist/" target="_blank" rel="noopener">Read the interview</a></p>
+            </div>
+          </article>
+          <article class="media-item">
+            <p class="media-year">2021</p>
+            <div>
+              <h3>Controlled use of fire in the Indian Middle Palaeolithic</h3>
+              <p class="media-source">Jha, Samrat &amp; Sanyal (2021) &middot; <i>Palaeogeography, Palaeoclimatology, Palaeoecology</i></p>
+              <p class="media-links"><a href="https://timesofindia.indiatimes.com/india/new-evidence-pushes-back-by-30000-years-first-use-of-fire-in-india/articleshow/79521759.cms" target="_blank" rel="noopener">The Times of India</a></p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="press-head" id="press-science">Print coverage of the <i>Science</i> paper</h3>
+        <div class="press-grid">
+          <button class="press-card" type="button" data-lightbox="assets/images/press_amazon_hindustan.jpg">
+            <img src="assets/images/press_amazon_hindustan.jpg" alt="Hindustan report: 750-year-old Indigenous technology found in the Amazon forests" loading="lazy">
+            <span class="press-outlet">Hindustan, Dhanbad</span>
+            <span class="press-date">16 December 2026</span>
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_amazon_desh_pran.jpg">
+            <img src="assets/images/press_amazon_desh_pran.jpg" alt="Desh Pran report on the 750-year-old food processing and preservation technique" loading="lazy">
+            <span class="press-outlet">Desh Pran</span>
+            <span class="press-date">15 December 2026</span>
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_amazon_prabhat_khabar.jpg">
+            <img src="assets/images/press_amazon_prabhat_khabar.jpg" alt="Prabhat Khabar report on the Science paper" loading="lazy">
+            <span class="press-outlet">Prabhat Khabar</span>
+            <span class="press-date">December 2026</span>
+          </button>
+          <button class="press-card" type="button" data-lightbox="assets/images/press_amazon_bread_hindi.jpg">
+            <img src="assets/images/press_amazon_bread_hindi.jpg" alt="Hindi news report on Prof. Deepak Kumar Jha&rsquo;s contribution to the Amazon food technology study" loading="lazy">
+            <span class="press-outlet">Hindi press report</span>
+            <span class="press-date">December 2026</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Image viewer for the press clippings -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Press clipping viewer">
-    <button class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close viewer">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-    <button class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous clipping">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <button class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next clipping">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
-
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="">
-      <figcaption class="lightbox-counter" id="lightbox-counter"></figcaption>
-    </figure>
-  </div>
-
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
-
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

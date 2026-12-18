@@ -4,234 +4,247 @@
   BASIL - Biogeochemical Geoarchaeology Research Group
   Department of Applied Geology, IIT (ISM) Dhanbad
 
-  PAGE: Contact details and academic profile links
+  PAGE: Contact details, academic profiles and questions
 
   HOW TO EDIT THIS PAGE
   ---------------------
   * Everything a visitor reads lives between <main> and </main> below.
-  * The header/nav and footer are repeated on every page. If you change them,
-    change them in ALL .html files (see README.md -> "Editing the navigation").
-  * Styling lives in assets/css/style.css - colours are set once at the top.
+  * The header, navigation and footer are the same on every page. If you
+    change them, change them in ALL .html files (README.md explains how).
+  * Styling lives in assets/css/style.css; colours are set once at the top.
   * Publications are DATA, not markup: edit assets/js/publications.js.
-  * See README.md in the project root for step-by-step instructions.
+  * After editing style.css or app.js, raise the ?v= number on every page
+    so visitors get the new file (README.md -> "Cache stamp").
   ============================================================================
 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | BASIL | IIT (ISM) Dhanbad</title>
+  <title>Contact | BASIL, IIT (ISM) Dhanbad</title>
+  <meta name="description" content="Contact BASIL and Dr. Deepak Kumar Jha: email, office location, academic profiles and common questions.">
+  <meta name="author" content="BASIL, Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <link rel="canonical" href="https://basil-research-group.github.io/contact.html">
+  <meta name="theme-color" content="#96341F">
 
-  <!-- SEO & academic metadata -->
-  <meta name="description" content="Contact details and academic profiles for BASIL and Dr. Deepak Kumar Jha.">
-  <meta name="keywords" content="BASIL, Biogeochemical Geoarchaeology Research Group, Deepak Kumar Jha, geoarchaeology, leaf wax biomarkers, n-alkanes, stable isotopes, Quaternary climate, IIT ISM Dhanbad, fire ecology, Belan Valley">
-  <meta name="author" content="BASIL - Biogeochemical Geoarchaeology Research Group, IIT (ISM) Dhanbad">
+  <!-- Icons -->
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, X, LinkedIn) -->
-  <meta property="og:title" content="Contact | BASIL | IIT (ISM) Dhanbad">
-  <meta property="og:description" content="Contact details and academic profiles for BASIL and Dr. Deepak Kumar Jha.">
-  <meta property="og:image" content="assets/images/wix_gallery_exact/wix_field_visit_35.jpg">
+  <!-- Link previews (WhatsApp, LinkedIn, X) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BASIL Research Group">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Contact | BASIL">
+  <meta property="og:description" content="Contact BASIL and Dr. Deepak Kumar Jha: email, office location, academic profiles and common questions.">
+  <meta property="og:url" content="https://basil-research-group.github.io/contact.html">
+  <meta property="og:image" content="https://basil-research-group.github.io/assets/images/team_group_photo.jpg">
+  <meta property="og:image:alt" content="The BASIL research group outside the Indian School of Mines heritage building, IIT (ISM) Dhanbad">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts: Bitter (BASIL wordmark) + Source Serif 4 (headings) + Inter (body) -->
+  <!-- Applies the visitor's saved theme and text size before the page
+       paints, so it never flashes the wrong colours. -->
+  <script>(function(){try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('basil-theme')),s=JSON.parse(localStorage.getItem('basil-text-size'));if(t)d.dataset.theme=t;if(s)d.dataset.textSize=s;}catch(e){}})();</script>
+
+  <!-- Fonts: Source Serif 4 (headings and reading text) + IBM Plex Sans (interface) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=20261114-1">
-
-  <!-- Marks that JavaScript is available, before the page paints, so the
-       scroll animations never leave content invisible if JS is switched off. -->
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218-1">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ==== HEADER / NAVIGATION (same on every page) ==================== -->
-  <header class="header-nav" id="header">
-    <!-- Row 1: group identity and host institution -->
+  <!-- ==== HEADER (same on every page) ================================ -->
+  <header class="site-header">
     <div class="brand-bar">
       <div class="container brand-bar-inner">
-      <a href="index.html" class="brand-logo">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" fill="var(--paper, #fff)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">BASIL</span>
-          <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
-        </div>
-      </a>
-
-      <!-- Host institution. iitism_logo.png is the compact round emblem if
-           you ever want a narrower header. -->
-      <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener"
-         aria-label="Indian Institute of Technology (ISM) Dhanbad"
-         title="Indian Institute of Technology (ISM) Dhanbad">
-        <span class="brand-inst-mark" role="img" aria-label="IIT (ISM) Dhanbad"></span>
-      </a>
+        <a href="index.html" class="brand" aria-label="BASIL, Biogeochemical Geoarchaeology Research Group: home">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><clipPath id="basilLeaf"><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z"/></clipPath></defs><g clip-path="url(#basilLeaf)"><rect x="0" y="40" width="64" height="2.4" fill="currentColor" opacity=".28"/><rect x="0" y="46" width="64" height="2.4" fill="currentColor" opacity=".18"/></g><path d="M32 4C43 16 52 28 52 38a20 20 0 0 1-40 0C12 28 21 16 32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 12v46" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path class="brand-mark-core" d="M32 28.5 40.5 33.4v9.7L32 48l-8.5-4.9v-9.7Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <span class="brand-text">
+            <span class="brand-name">BASIL</span>
+            <span class="brand-sub">Biogeochemical Geoarchaeology Research Group</span>
+          </span>
+        </a>
+        <a class="brand-inst" href="https://www.iitism.ac.in" target="_blank" rel="noopener" title="Indian Institute of Technology (ISM) Dhanbad">
+          <span class="brand-inst-mark" role="img" aria-label="Indian Institute of Technology (ISM) Dhanbad"></span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <!-- Row 2: navigation -->
-    <div class="container nav-container">
-      <div class="nav-menu">
-        <ul class="nav-links" id="nav-links">
+  <!-- ==== NAVIGATION (same on every page; sticks to the top) ========= -->
+  <nav class="site-nav" aria-label="Main">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="research.html" class="nav-link">Research &amp; Projects</a></li>
           <li><a href="team.html" class="nav-link">Team</a></li>
           <li><a href="publications.html" class="nav-link">Publications</a></li>
           <li><a href="facilities.html" class="nav-link">Facilities</a></li>
-          <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+          <li><a href="achievements.html" class="nav-link">News &amp; Achievements</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
-          <li><a href="contact.html" class="nav-link active">Contact</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
+          <li><a href="contact.html" class="nav-link" aria-current="page">Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button class="search-trigger" type="button" data-open-search aria-label="Search the site (shortcut: /)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="search-trigger-text">Search</span><kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="text-size-btn" type="button" aria-label="Text size" aria-pressed="false"><i class="fa-solid fa-text-height" aria-hidden="true"></i></button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="scroll-progress" id="scroll-progress"></div>
-  </header>
+  </nav>
 
   <!-- ==== PAGE CONTENT =============================================== -->
-  <main class="page-main">
-<section id="contact" class="contact-section">
-    <div class="container">
-      <div class="section-header" data-reveal="left">
+  <main id="main" tabindex="-1">
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow">Get in touch</p>
+        <h1 class="page-title">Contact</h1>
+        <p class="page-lead">Write to us about PhD positions, collaboration, sample analysis or copies of our papers.</p>
+        <nav class="toc" aria-label="On this page"><span class="toc-label">On this page:</span><ul><li><a href="#details">Contact details</a></li><li><a href="#faq">Questions</a></li></ul></nav>
+      </div>
+    </header>
+
+    <section class="section" id="details">
+      <div class="container contact-grid">
         <div>
-          <span class="section-kicker">Get In Touch</span>
-          <h2 class="section-title">Contact Me</h2>
+          <!-- "Request PDF" on the Publications page links here with the
+               paper title as ?paper=...; app.js fills in the note below. -->
+          <div class="contact-block" id="request-pdf">
+            <h2>Email</h2>
+            <p>For PDFs of our articles, PhD enquiries and collaboration:</p>
+            <p class="mail-row"><a class="contact-mail" href="mailto:deepak.geo@outlook.com">deepak.geo@outlook.com</a>
+              <button class="icon-btn" type="button" data-copy="deepak.geo@outlook.com" data-copy-message="Email address copied" aria-label="Copy deepak.geo@outlook.com"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></p>
+            <p class="mail-row"><a class="contact-mail" href="mailto:deepakiiserk@gmail.com">deepakiiserk@gmail.com</a>
+              <button class="icon-btn" type="button" data-copy="deepakiiserk@gmail.com" data-copy-message="Email address copied" aria-label="Copy deepakiiserk@gmail.com"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></p>
+            <p class="pdf-note" id="pdf-request-note" hidden></p>
+          </div>
+
+          <div class="contact-block">
+            <h2>Office</h2>
+            <p>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+            <!-- The cid is Google's permanent id for the department's pin. -->
+            <p><a class="text-link" href="https://maps.google.com/?cid=4469593135627268504" target="_blank" rel="noopener">View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h2>Academic profiles</h2>
+          <!-- To add a profile, copy one whole <li> line. -->
+          <ul class="profile-list">
+            <li><a href="https://orcid.org/0000-0002-7105-5872" target="_blank" rel="noopener"><i class="fa-brands fa-orcid" aria-hidden="true"></i><span><strong>ORCID iD</strong><span>0000-0002-7105-5872</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://scholar.google.com/citations?user=5WAbw_QAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Google Scholar</strong><span>Citations and indices</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.researchgate.net/profile/Deepak-Jha" target="_blank" rel="noopener"><i class="fa-brands fa-researchgate" aria-hidden="true"></i><span><strong>ResearchGate</strong><span>Full texts and PDF requests</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/dr-deepak-jha/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span><strong>LinkedIn</strong><span>Professional profile</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.iitism.ac.in/faculty-details?faculty=deepakgeo" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span><strong>IIT (ISM) faculty page</strong><span>Institutional profile</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.gea.mpg.de/person/113352/" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span><strong>MPI of Geoanthropology</strong><span>Jena, Germany</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.bgc-jena.mpg.de/person/133790" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span><strong>MPI for Biogeochemistry</strong><span>Jena, Germany</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+            <li><a href="https://archaeology.upd.edu.ph/people/deepak-jha" target="_blank" rel="noopener"><i class="fa-solid fa-building-columns" aria-hidden="true"></i><span><strong>UP School of Archaeology</strong><span>Visiting Professor, Diliman</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+          </ul>
         </div>
       </div>
+    </section>
 
-      <div class="contact-grid">
-        <div class="contact-card" data-reveal="left">
-          <!-- The "Request PDF" buttons on the Publications page link here.
-               When they do, the paper title arrives as ?paper=... and the
-               note below is filled in automatically (see app.js). -->
-          <div class="contact-item" id="request-pdf">
-            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-            <div class="contact-details">
-              <h4>Email Address</h4>
-              <p>Please write to us if you would like a PDF of any of our articles:</p>
-              <p><a class="contact-mail" href="mailto:deepak.geo@outlook.com">deepak.geo@outlook.com</a></p>
-              <p><a class="contact-mail" href="mailto:deepakiiserk@gmail.com">deepakiiserk@gmail.com</a></p>
-              <p class="pdf-request-note" id="pdf-request-note" hidden></p>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div class="contact-details">
-              <h4>Office Location</h4>
-              <p>Department of Applied Geology, Indian Institute of Technology (ISM) Dhanbad, Jharkhand &ndash; 826004, India</p>
-              <!-- Opens the department's own Google Maps pin directly. The cid
-                   is Google's permanent id for the place, so this does not go
-                   through a search and cannot drift onto a different result. -->
-              <p><a href="https://maps.google.com/?cid=4469593135627268504" target="_blank" rel="noopener">View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
-            </div>
-          </div>
+    <!-- ==== QUESTIONS ======================================================
+         To add a question, copy a whole <details> block. The search box
+         filters them as you type.
+         ================================================================== -->
+    <section class="section section--alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Questions</h2>
+          <p class="section-lead">About joining the group, our papers and our facilities.</p>
         </div>
-
-        <div class="contact-card" data-reveal="left">
-          <h4>Academic Profiles</h4>
-          <div class="academic-links-grid">
-            <!-- Profile links. Add another by copying one whole <a> block. -->
-            <a href="https://orcid.org/0000-0002-7105-5872" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-brands fa-orcid"></i>
-              <div>
-                <strong>ORCID iD</strong>
-                <p>0000-0002-7105-5872</p>
-              </div>
-            </a>
-
-            <a href="https://scholar.google.com/citations?user=5WAbw_QAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <div>
-                <strong>Google Scholar</strong>
-                <p>Citations &amp; indices</p>
-              </div>
-            </a>
-
-            <a href="https://www.researchgate.net/profile/Deepak-Jha" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-brands fa-researchgate"></i>
-              <div>
-                <strong>ResearchGate</strong>
-                <p>Full texts &amp; PDF requests</p>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/dr-deepak-jha/" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-brands fa-linkedin"></i>
-              <div>
-                <strong>LinkedIn</strong>
-                <p>Professional profile</p>
-              </div>
-            </a>
-
-            <a href="https://www.iitism.ac.in/faculty-details?faculty=deepakgeo" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-solid fa-building-columns"></i>
-              <div>
-                <strong>IIT (ISM) Faculty Page</strong>
-                <p>Institutional profile</p>
-              </div>
-            </a>
-
-            <a href="https://www.gea.mpg.de/person/113352/" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-solid fa-building-columns"></i>
-              <div>
-                <strong>MPI of Geoanthropology</strong>
-                <p>Jena, Germany</p>
-              </div>
-            </a>
-
-            <a href="https://www.bgc-jena.mpg.de/person/133790" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-solid fa-building-columns"></i>
-              <div>
-                <strong>MPI for Biogeochemistry</strong>
-                <p>Jena, Germany</p>
-              </div>
-            </a>
-
-            <a href="https://archaeology.upd.edu.ph/people/deepak-jha" target="_blank" rel="noopener" class="academic-link-card">
-              <i class="fa-solid fa-building-columns"></i>
-              <div>
-                <strong>UP School of Archaeology</strong>
-                <p>Visiting Professor, Diliman</p>
-              </div>
-            </a>
-          </div>
+        <div class="faq-tools">
+          <label class="field">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="visually-hidden">Search questions</span>
+            <input type="search" id="faq-search" placeholder="Search questions, e.g. PhD">
+          </label>
         </div>
+        <div class="faq" id="faq-list">
+          <details>
+            <summary>Are there PhD positions in the group?</summary>
+            <div class="faq-answer"><p>Yes. We have a few open PhD positions funded by IIT (ISM) Dhanbad, and we also welcome applicants who hold their own JRF fellowship. If your research ideas match Quaternary climate, biomarkers or geoarchaeology, please write to <a href="mailto:deepak.geo@outlook.com?subject=PhD%20application%20enquiry">deepak.geo@outlook.com</a>.</p></div>
+          </details>
+          <details>
+            <summary>How do I get a copy of one of your papers?</summary>
+            <div class="faq-answer"><p>Use <b>Request PDF</b> next to any paper on the <a href="publications.html">Publications</a> page. It brings you back here with the paper&rsquo;s title already in the email subject line. You can also write to either address above.</p></div>
+          </details>
+          <details>
+            <summary>Can I use your instruments or send samples for analysis?</summary>
+            <div class="faq-answer"><p>Researchers interested in collaborative access to our facilities or in sample analysis are welcome to get in touch by email. The instruments we have are listed on the <a href="facilities.html">Facilities</a> page.</p></div>
+          </details>
+          <details>
+            <summary>Do you collaborate with other groups?</summary>
+            <div class="faq-answer"><p>Yes. As a new group we welcome collaboration from anywhere in the world: a research idea, a project proposal, a joint funding opportunity, or a shared interest in geoarchaeology, palaeoclimatology, organic geochemistry or human&ndash;environment interactions.</p></div>
+          </details>
+          <details>
+            <summary>Where is the group based?</summary>
+            <div class="faq-answer"><p>Department of Applied Geology, Indian Institute of Technology (ISM) Dhanbad, Jharkhand 826004, India. <a href="https://maps.google.com/?cid=4469593135627268504" target="_blank" rel="noopener">Open in Google Maps</a>.</p></div>
+          </details>
+          <details>
+            <summary>Does this website collect data about me?</summary>
+            <div class="faq-answer"><p>Very little: we count page visits without cookies and do not collect names or email addresses. The <a href="privacy.html">privacy policy</a> lists exactly what is recorded.</p></div>
+          </details>
+        </div>
+        <p class="empty-state" id="faq-empty" hidden><strong>No questions match</strong>Write to us instead: <a href="mailto:deepak.geo@outlook.com">deepak.geo@outlook.com</a>.</p>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <!-- ==== FOOTER (same on every page) ================================ -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>BASIL &middot; Department of Applied Geology, IIT (ISM) Dhanbad</p>
-      <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
-      <!-- Filled in by app.js from an external counter. Stays hidden if the
-           service cannot be reached, so a broken counter never shows. -->
-      <p class="visitor-count" id="visitor-count" hidden></p>
-      <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i> Back to Top</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">BASIL</p>
+          <p>Biogeochemical Geoarchaeology Research Group<br>Department of Applied Geology<br>Indian Institute of Technology (ISM) Dhanbad<br>Jharkhand 826004, India</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="research.html">Research &amp; Projects</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="achievements.html">News &amp; Achievements</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>This site</h2>
+          <ul>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2021&ndash;2026 BASIL. All rights reserved.</p>
+        <div class="footer-base-actions">
+          <!-- Filled in by app.js. Stays hidden if the counter cannot be reached. -->
+          <p class="visitor-count" id="visitor-count" hidden></p>
+          <button type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share this page</button>
+          <button type="button" data-open-shortcuts><i class="fa-regular fa-keyboard" aria-hidden="true"></i> Keyboard shortcuts</button>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <button class="scroll-top-fab" id="scroll-top-fab" aria-label="Scroll back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Publication data first, then the behaviour that renders it -->
-  <script src="assets/js/publications.js?v=20261114-1"></script>
-  <script src="assets/js/app.js?v=20261114-1"></script>
+  <!-- Publication data first, then the behaviour that uses it -->
+  <script src="assets/js/publications.js?v=20261218-1"></script>
+  <script src="assets/js/app.js?v=20261218-1"></script>
 
-  <!-- Visitor statistics. The dashboard lives at
-       https://basilrg.goatcounter.com - sign in there to see the numbers.
-       Loads after the page, so it never delays anything a reader sees. -->
-  <script data-goatcounter="https://basilrg.goatcounter.com/count"
-          async src="https://gc.zgo.at/count.js"></script>
+  <!-- Visitor statistics (no cookies). Dashboard: https://basilrg.goatcounter.com -->
+  <script data-goatcounter="https://basilrg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
