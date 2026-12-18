@@ -279,7 +279,7 @@ All of this is in `assets/js/app.js` and needs no setup:
 - **Images aren't optimised automatically.** Resize before adding: about
   1800px on the long edge is more than enough for full-width photos.
 - **Bump the cache stamp after editing CSS or JS.** Every page links the
-  stylesheet as `assets/css/style.css?v=20261218-1`, and the two scripts the
+  stylesheet as `assets/css/style.css?v=20261219-1`, and the two scripts the
   same way. GitHub Pages tells browsers to keep those files for ten minutes,
   so without a new number a visitor can keep seeing the old design after you
   publish. Change the number in **all ten** `.html` files — today's date in

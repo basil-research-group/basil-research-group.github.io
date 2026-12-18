@@ -230,6 +230,26 @@ function initNavigation() {
       const inside = e.composedPath().some(n => n.classList && n.classList.contains('site-nav'));
       if (links.classList.contains('is-open') && !inside) setOpen(false);
     });
+
+    // Switch to the menu button whenever the links do not fit on one row.
+    // The CSS breakpoint covers narrow windows; this also covers larger
+    // text (our text-size button, browser zoom or the system font size).
+    const nav = btn.closest('.site-nav');
+    const inner = nav && nav.querySelector('.nav-inner');
+    if (inner && 'ResizeObserver' in window) {
+      const fit = () => {
+        const wasCompact = nav.classList.contains('is-compact');
+        nav.classList.remove('is-compact');
+        const fits = inner.scrollWidth <= inner.clientWidth + 1;
+        nav.classList.toggle('is-compact', !fits);
+        if (wasCompact && fits) setOpen(false);
+      };
+      // The page's size changes when the window or the text size changes.
+      // Toggling the class does not change the page's size (the menu drops
+      // over the content), so this cannot loop.
+      new ResizeObserver(fit).observe(document.documentElement);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
   }
 
   const progress = document.getElementById('scroll-progress');
