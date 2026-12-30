@@ -35,6 +35,26 @@ const PUBLICATIONS = [
     doi: "10.1126/science.aee9865"
   },
   {
+    id: 59,
+    type: "journal",
+    year: 2026,
+    authors: ["Guagnin, M.", "Huber, B.", "Stewart, M.", "Demicoli, M.", "Fuller, D.", "Al-Jibreen, F.", "Kay, A.", "Stileman, F.", "Hatton, A.", "Shipton, C.", "Breeze, P.S.", "Drake, N.", "Jha, D.K.", "Al-Sulaimi, M.", "Al-Tamimi, F.", "Al-Shamry, M.", "Al-Shammari, M.", "Groucutt, H.S.", "Alsharekh, A.M.", "Petraglia, M.", "Boivin, N."],
+    title: "Metabolic profiling identifies earliest known incense use in a monumental Neolithic stone structure in Arabia",
+    journal: "Proceedings of the National Academy of Sciences",
+    details: "123(51), e2620708123",
+    doi: "10.1073/pnas.2620708123"
+  },
+  {
+    id: 60,
+    type: "journal",
+    year: 2026,
+    authors: ["Solís-Torres, Ó.R.", "Jha, D.K.", "Arroyo-Cabrales, J.", "Barba-Meinecke, H.", "Huchím-Herrera, J.", "Salgado-Garrido, H.E.", "Oñate-Angulo, G.", "Urrutia Fucugauchi, J.", "Schirmer, S.", "Jha, G.", "Ilgner, J.", "Roberts, P."],
+    title: "Multidisciplinary insights into Late Pleistocene-Holocene palaeoenvironment at the archaeo-palaeontological Loltún Cave site in Yucatán, Mexico",
+    journal: "npj Palaeoecosystems",
+    details: "1(1), 5",
+    doi: "10.1038/s44513-026-00004-6"
+  },
+  {
     id: 1,
     type: "journal",
     year: 2026,
