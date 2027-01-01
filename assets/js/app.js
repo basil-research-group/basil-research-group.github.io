@@ -360,11 +360,16 @@ function initPublications() {
     all: PUBS.length,
     journal: PUBS.filter(p => p.type === 'journal').length,
     conference: PUBS.filter(p => p.type === 'conference').length,
+    chapter: PUBS.filter(p => p.type === 'chapter').length,
     thesis: PUBS.filter(p => p.type === 'thesis').length,
   };
 
-  // A Thesis button appears only if the catalogue contains a thesis
+  // Chapter and Thesis buttons appear only if the catalogue contains one
   const savedSlot = document.querySelector('[data-pub-type="saved"]');
+  if (counts.chapter && savedSlot) {
+    savedSlot.insertAdjacentHTML('beforebegin',
+      '<button type="button" data-pub-type="chapter" aria-pressed="false">Chapters &amp; proceedings <span class="n"></span></button>');
+  }
   if (counts.thesis && savedSlot) {
     savedSlot.insertAdjacentHTML('beforebegin',
       '<button type="button" data-pub-type="thesis" aria-pressed="false">Theses <span class="n"></span></button>');
@@ -389,7 +394,7 @@ function initPublications() {
   // A link may arrive pre-filtered: publications.html?q=fire or ?type=journal
   const params = new URLSearchParams(location.search);
   const state = {
-    type: ['journal', 'conference', 'thesis', 'saved'].includes(params.get('type')) ? params.get('type') : 'all',
+    type: ['journal', 'conference', 'chapter', 'thesis', 'saved'].includes(params.get('type')) ? params.get('type') : 'all',
     year: 'all',
     sort: 'new',
     query: (params.get('q') || '').trim(),
@@ -473,7 +478,7 @@ function saveLabel(on) {
 }
 
 function renderPub(p, query, isSaved) {
-  const LABEL = { journal: 'Journal article', conference: 'Conference talk', thesis: 'Thesis' };
+  const LABEL = { journal: 'Journal article', conference: 'Conference talk', chapter: 'Chapter or proceedings paper', thesis: 'Thesis' };
   const mark = v => highlight(escapeHtml(v), query);
   const authors = (p.authors || []).map(name => {
     const marked = mark(name);
@@ -525,7 +530,7 @@ function buildBibtex(p) {
   const key = `${first}${p.year || ''}${word}`.toLowerCase();
   const fields = [['author', (p.authors || []).join(' and ')], ['title', `{${p.title}}`], ['year', p.year]];
 
-  if (p.type === 'conference') fields.push(['booktitle', p.journal]);
+  if (p.type === 'conference' || p.type === 'chapter') fields.push(['booktitle', p.journal]);
   else fields.push(['journal', p.journal]);
 
   // details look like "394(6829), 1220-1225", "12, 100098" or just "113556"
@@ -537,7 +542,8 @@ function buildBibtex(p) {
   if (p.doi) fields.push(['doi', p.doi]);
 
   const body = fields.filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(',\n');
-  return `@${p.type === 'conference' ? 'inproceedings' : 'article'}{${key},\n${body}\n}`;
+  const entry = { conference: 'inproceedings', chapter: 'incollection' }[p.type] || 'article';
+  return `@${entry}{${key},\n${body}\n}`;
 }
 
 

@@ -7,7 +7,9 @@
    fields. Keep the commas and quote marks exactly as they are.
 
      id       any number, just keep it unique
-     type     "journal" | "conference" | "thesis"   (drives the filter buttons)
+     type     "journal" | "conference" | "chapter" | "thesis"
+              (drives the filter buttons; "chapter" is for a paper in an
+              edited volume or proceedings book)
      year     four-digit number, no quotes
      authors  ["Surname, A.B.", "Surname, C.D."]    one quoted name each,
               so the site can tell authors apart and highlight group members
@@ -24,6 +26,17 @@
    ========================================================================== */
 
 const PUBLICATIONS = [
+  {
+    id: 61,
+    type: "chapter",
+    year: 2026,
+    authors: ["Shrey, S.", "Jha, D.K."],
+    title: "Beyond Biodiversity: Geodiversity as a Foundation for Conservation in the Rajmahal-Ganga Ecosystem, India",
+    journal: "Biodiversity through Time",
+    details: "143-146",
+    doi: "",
+    cover: ""
+  },
   {
     id: 58,
     type: "journal",
